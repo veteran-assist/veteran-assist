@@ -164,12 +164,12 @@ function PostcodePage() {
             which side of the line you are on.
           </li>
           <li className="border-l-2 border-forest/40 pl-4">
-            It will not list every VAN desk, every RSL sub-branch, or a named ATDP advocate. Those
-            registers change. Use the official search.
+            It will not list every VAN desk, every RSL sub-branch, or an individual advocate. Those
+            registers change; the official search is the current source.
           </li>
           <li className="border-l-2 border-forest/40 pl-4">
-            A local member can raise a case with DVA. They cannot extend a VRB, ART, or FOI
-            deadline. Count that window first —{" "}
+            A local member can raise a case with DVA. That does not change a VRB, ART, or FOI
+            window, which runs from the decision letter. The deadlines page shows which one applies:{" "}
             <Link to="/deadlines" className="font-semibold text-forest underline">
               What clock am I on?
             </Link>
@@ -343,7 +343,7 @@ function Results({ result }: { result: PostcodeResult }) {
             ) : (
               <InfoCard title="DVA office">
                 <p className="text-ink-soft type-body">
-                  Use the official location finder for the current WA address and VAN desks. We
+                  The official location finder lists the current WA address and VAN desks. This site
                   will not guess a street.
                 </p>
                 <Ext href={DVA_LOCATIONS} label="DVA location finder" />
@@ -378,7 +378,7 @@ function Results({ result }: { result: PostcodeResult }) {
                 </>
               ) : (
                 <p className="text-ink-soft type-body">
-                  No council name is bundled for this postcode. Use the official directory.
+                  No council name is bundled for this postcode. The official directory lists councils.
                 </p>
               )}
               <Ext href={st.findCouncil.href} label={st.findCouncil.label} />
@@ -408,8 +408,8 @@ function Results({ result }: { result: PostcodeResult }) {
           ))}
         </ul>
         <p className="mt-4 text-ink-soft type-body">
-          For a live claim, an ATDP-accredited advocate is usually the better first call than a
-          political office.{" "}
+          ATDP-accredited advocates help with DVA claims and reviews. A political office can raise a
+          case with DVA; it does not decide the claim.{" "}
           <Link to="/guides/$slug" params={{ slug: "advocates" }} className="font-semibold text-forest underline">
             Advocates guide
           </Link>

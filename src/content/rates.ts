@@ -1,10 +1,10 @@
 /** Single source for DVA MRCA dollar figures quoted on this site. Check the live page. */
 
 export const rates = {
-  lastChecked: "26 October 2026",
-  publishedOn: "11 September 2026",
-  currentFrom: "20 September 2026",
-  currentTo: "31 December 2026",
+  lastChecked: "14 December 2026",
+  publishedOn: "7 December 2026",
+  currentFrom: "1 January 2027",
+  currentTo: "19 March 2027",
   sourceLabel: "DVA compensation payment rates for MRCA",
   sourceHref:
     "https://www.dva.gov.au/access-benefits/payment-rates/compensation-payment-rates/compensation-payment-rates-for-mrca",

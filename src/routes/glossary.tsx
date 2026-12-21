@@ -33,9 +33,10 @@ function GlossaryPage() {
         The acronyms DVA letters assume you already know.
       </p>
       <p className="mt-2 text-sm leading-6 text-ink-soft">
-        Travel at 68 cents a kilometre, and the Gold Card point paths, were checked 19 October 2026.
-        The rest of this word list was last read on 18 September 2026. A dollar amount or a wait
-        time is dated on the page that quotes it.
+        The Veteran Card, Veteran Health Check, Veteran Payment, travel at 68
+        cents a kilometre and Non-Liability Health Care entries were checked against DVA’s pages on
+        17 December 2026. The rest of this word list was last read on 18 September 2026. A dollar
+        amount or a wait time is dated on the page that quotes it.
       </p>
       <Input
         aria-label="Search the glossary"

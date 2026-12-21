@@ -20,7 +20,7 @@ function PeoplePage() {
       </h1>
       <p className="mt-3 text-lg leading-7 text-ink-soft">
         The people who sit above DVA when you need a name for a letter. Last checked {peopleUpdated}.
-        Roles move — tap the official link before you write.
+        Roles move, and each name links to its official page.
       </p>
       <p className="mt-3 text-sm text-muted">{peopleCaveat}</p>
       <ul className="mt-8 space-y-3">
@@ -45,7 +45,7 @@ function PeoplePage() {
         <a className="text-forest underline" href="https://www.advocateregister.org.au/">
           ATDP advocate
         </a>{" "}
-        is usually the better first call. To find the sitting federal member, senators, and DVA
+        can help with a claim or review. To find the sitting federal member, senators, and DVA
         office for a postcode, use{" "}
         <Link to="/postcode" className="text-forest underline">
           Find local support

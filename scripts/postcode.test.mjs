@@ -29,8 +29,8 @@ test("150 sitting House members, no Sussan Ley, Farley sits Farrer", () => {
   assert.equal(houseByElectorate.Farrer.party, "One Nation");
   assert.equal(houseByElectorate["New England"].name, "Barnaby Joyce");
   assert.equal(houseByElectorate["New England"].party, "One Nation");
-  assert.equal(houseByElectorate.Wentworth.party, "Community Strong");
-  assert.equal(houseByElectorate.Warringah.party, "Community Strong");
+  assert.equal(houseByElectorate.Wentworth.party, "Independent");
+  assert.equal(houseByElectorate.Warringah.party, "Independent");
   assert.equal(houseByElectorate.Burt.name, "Matt Keogh");
 });
 
@@ -79,9 +79,9 @@ test("Canberra 2600 spans Bean and Canberra", () => {
   assert.ok(r.senators.some((s) => s.name === "David Pocock"));
 });
 
-test("Wentworth 2027 is Spender, Community Strong", () => {
+test("Wentworth 2027 is Spender, Independent", () => {
   const r = lookup("2027");
-  assert.ok(r.electorates.some((e) => e.member?.name === "Allegra Spender" && e.member.party === "Community Strong"));
+  assert.ok(r.electorates.some((e) => e.member?.name === "Allegra Spender" && e.member.party === "Independent"));
 });
 
 test("0872 can span NT and SA", () => {

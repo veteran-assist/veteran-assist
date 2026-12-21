@@ -1,4 +1,4 @@
-/** Sitting House members, 48th Parliament. Last checked 17 September 2026. */
+/** Sitting House members, 48th Parliament. Last checked 2 December 2026. */
 export type HouseMember = {
   name: string;
   electorate: string;
@@ -7,7 +7,7 @@ export type HouseMember = {
 };
 
 export const HOUSE_SOURCE =
-  "Wikipedia, Members of the Australian House of Representatives, 2025–2028, cross-checked against OpenAustralia /mps on 17 September 2026. David Farley (One Nation) sits for Farrer after the 9 May 2026 by-election.";
+  "Wikipedia, Members of the Australian House of Representatives, 2025–2028, cross-checked against OpenAustralia /mps on 17 September 2026, then checked against the APH Senators and Members directory on 2 December 2026. David Farley (One Nation) sits for Farrer after the 9 May 2026 by-election.";
 
 export const houseMembers: HouseMember[] = [
   { name: "Steve Georganas", electorate: "Adelaide", state: "SA", party: "Labor" },
@@ -152,9 +152,9 @@ export const houseMembers: HouseMember[] = [
   { name: "Tanya Plibersek", electorate: "Sydney", state: "NSW", party: "Labor" },
   { name: "Sam Lim", electorate: "Tangney", state: "WA", party: "Labor" },
   { name: "Dan Tehan", electorate: "Wannon", state: "VIC", party: "Liberal" },
-  { name: "Zali Steggall", electorate: "Warringah", state: "NSW", party: "Community Strong" },
+  { name: "Zali Steggall", electorate: "Warringah", state: "NSW", party: "Independent" },
   { name: "Tony Burke", electorate: "Watson", state: "NSW", party: "Labor" },
-  { name: "Allegra Spender", electorate: "Wentworth", state: "NSW", party: "Community Strong" },
+  { name: "Allegra Spender", electorate: "Wentworth", state: "NSW", party: "Independent" },
   { name: "Anne Stanley", electorate: "Werriwa", state: "NSW", party: "Labor" },
   { name: "Carol Berry", electorate: "Whitlam", state: "NSW", party: "Labor" },
   { name: "Llew O'Brien", electorate: "Wide Bay", state: "QLD", party: "Liberal National" },

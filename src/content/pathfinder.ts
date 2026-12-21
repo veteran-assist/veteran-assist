@@ -4,7 +4,7 @@ export const pathNodes: Record<string, PathNode> = {
   start: {
     id: "start",
     question: "What is the main problem today?",
-    help: "Pick the closest fit. A partner or carer can answer this for the veteran. You can run this again for a second problem.",
+    help: "The closest fit is enough. A partner or carer can answer for the veteran, and the tool can be run again for a second problem.",
     options: [
       { id: "unsafe", label: "Someone is not safe", next: "result-crisis" },
       {
@@ -165,10 +165,9 @@ export const pathResults: Record<string, PathResult> = {
     summary:
       "A status letter asks DVA where the claim is. If there is still no next action, the next steps are a DVA complaint and the Commonwealth Ombudsman.",
     doNow: [
-      "Check MyService and junk mail for an unanswered request.",
+      "An unanswered request can be sitting in MyService or the junk mail.",
       "The follow-up letter on this site gives the claim number and asks three questions: status, what is outstanding from you, and the date of the next action.",
-      "Save a PDF of what you sent.",
-      "If you ring, print the [DVA call sheet](/call-sheet) first: one claim, the questions in order, and the reference number before you hang up.",
+      "The [DVA call sheet](/call-sheet) prints one claim, the questions in order, and a line for the reference number.",
     ],
     then: [
       "With no reply, the next steps are a DVA complaint and then the Commonwealth Ombudsman. The [Delays guide](/guides/delays) sets them out.",
@@ -239,7 +238,7 @@ export const pathResults: Record<string, PathResult> = {
     letters: ["expedition"],
     contacts: ["1800 VETERAN — 1800 838 372"],
     caution:
-      "Published ASP caps (from 1 July 2026 DVA page) are modest for veterans ($7,500 then $5,000) and higher for some bereaved families. Check the live page.",
+      "DVA’s ASP page (updated 19 August 2026) gives funding maximums for a veteran of $7,500 in the first 12-month period and $5,000 in the second, and higher maximums for bereaved partners and parents. DVA’s live page carries the current figures.",
   },
   "result-incapacity": {
     id: "result-incapacity",
@@ -247,21 +246,21 @@ export const pathResults: Record<string, PathResult> = {
     summary:
       "A jump after 1 July 2026 can be the VETS Act uplift and the DCP offsetting change. Douglas is a tax case.",
     doNow: [
-      "The calculation sheet shows NWE, loading, each offset and the weekly result. The written-reasons letter asks for it.",
+      "A written question can ask DVA for the workings: normal weekly earnings, loading, each offset and the weekly result.",
       "If the amount changed after 1 July, [What changed on 1 July 2026](/transition) explains the VETS Act changes.",
       "A redemption offer is calculated from the weekly rate DVA says is payable.",
       "ASP is a separate request and does not depend on the incapacity decision.",
     ],
     then: [
       "The earnings base DVA used can be compared with service records.",
-      "The incapacity guide sets out DVA’s position on Douglas.",
+      "The incapacity guide sets out what the Douglas decision found.",
     ],
     guides: ["incapacity-offsets", "hardship-asp"],
     playbooks: ["need-money-now", "disagree-with-decision"],
     letters: ["written-reasons", "expedition"],
-    contacts: ["1800 VETERAN", "ATDP advocate — advocateregister.org.au"],
+    contacts: ["1800 VETERAN", "Advocacy Register — advocateregister.org.au"],
     caution:
-      "VEA general-rate DCP and MRCA incapacity can both be paid from 1 July 2026. CSC invalidity is a different offset. An ATO private ruling will not bind DVA on offsets.",
+      "VEA general-rate DCP and MRCA incapacity can both be paid from 1 July 2026. CSC invalidity is a different offset.",
   },
   "result-hhs": {
     id: "result-hhs",
@@ -274,7 +273,7 @@ export const pathResults: Record<string, PathResult> = {
       "Veterans’ Home Care (1300 550 450) is a separate program for Gold or White Card holders.",
     ],
     then: [
-      "An assessor, usually an occupational therapist, assesses the need and recommends the level of support.",
+      "DVA says an assessment recommends the services needed (household services) or the level of compensation (attendant care).",
       "An FOI request can get a copy of the assessment. The approval end date is on the determination letter.",
       "Acute Support Package (1800 VETERAN) is the separate short-term crisis program. Attendant care is personal care of the veteran, not childcare.",
     ],
@@ -287,13 +286,13 @@ export const pathResults: Record<string, PathResult> = {
       "1800 VETERAN — 1800 838 372",
     ],
     caution:
-      "Approving HHS generally stops VHC domestic / garden maintenance. Approving attendant care generally stops VHC personal care. DVA’s general rule is that family cannot be paid. Check the live weekly cap on the official page before you quote a dollar figure.",
+      "DVA says you cannot receive VHC Domestic Assistance or Home and Garden Maintenance while you receive Household Services, or VHC Personal Care while you receive Attendant Care. DVA’s household services page says that, as a general rule, it cannot pay family to provide household services. DVA publishes the weekly cap on its household services page.",
   },
   "result-crisis": {
     id: "result-crisis",
-    title: "Use clinical and emergency channels first",
+    title: "Clinical and emergency channels come first",
     summary:
-      "DVA claims processes are not crisis response. Get people safe, then come back to the file.",
+      "DVA claims processes are not crisis response. Emergency and clinical services are the channels when someone is in danger.",
     doNow: [
       "If there is immediate danger, call 000.",
       "Open Arms 1800 011 046, 24/7.",
@@ -307,12 +306,12 @@ export const pathResults: Record<string, PathResult> = {
     letters: [],
     contacts: ["000", "Open Arms — 1800 011 046", "Lifeline — 13 11 14"],
     caution:
-      "DVA communication-plan letters often say self-harm disclosures may be referred to police. Use Open Arms or 000, not the claims mailbox, for that disclosure.",
+      "A DVA communication-plan letter can say that self-harm disclosures may be referred to police. Use Open Arms or 000, not the claims mailbox, for that disclosure.",
   },
   "result-vrb": {
     id: "result-vrb",
     title: "Appealing to the Veterans’ Review Board",
-    summary: "VRB is the first external review. Informal, no fee. New evidence is expected.",
+    summary: "VRB is the first external review. Informal, no fee.",
     doNow: [
       "The review-rights paragraph on the letter gives the time limit. A short holding application can be lodged and added to later.",
       "The Deadlines tool estimates the window. ART after VRB is 3 months, not 90 days.",
@@ -320,8 +319,8 @@ export const pathResults: Record<string, PathResult> = {
       "A one-page table can set out the medical evidence: DVA rating | specialist rating | descriptor.",
     ],
     then: [
-      "Applications are lodged via vrb.gov.au. An ATDP advocate can help, including when you lodge yourself.",
-      "ART is the next step if VRB fails — more formal, still no fee for these Acts.",
+      "For decisions made on or after 21 April 2025, vrb.gov.au says an application form can be sent directly to the VRB (page shows no date). Earlier decisions go through DVA or the MRCC. ATDP advocates are listed on the Advocacy Register.",
+      "ART is the next step after the VRB. The [Appeals guide](/guides/appeals-vrb-art) sets it out.",
     ],
     guides: ["appeals-vrb-art", "medical-evidence", "permanent-impairment"],
     playbooks: ["disagree-with-decision"],
@@ -340,15 +339,15 @@ export const pathResults: Record<string, PathResult> = {
       "The indexation of the service salary DVA used can be checked against the incapacity guide.",
     ],
     then: [
-      "The incapacity guide sets out DVA’s position on Douglas.",
-      "VRB/ART may be available depending on the decision — check the letter.",
+      "The incapacity guide sets out what the Douglas decision found.",
+      "The decision letter states which review applies.",
     ],
     guides: ["incapacity-offsets", "appeals-vrb-art"],
     playbooks: ["disagree-with-decision"],
     letters: ["written-reasons"],
     contacts: ["ATDP advocate", "1800 VETERAN"],
     caution:
-      "DVA’s position is that Douglas is about tax, not DRCA/MRCA offsets. You need the section in your decision, not a forum summary.",
+      "Douglas is a Federal Court tax decision about how certain invalidity pensions are taxed.",
   },
   "result-helping": {
     id: "result-helping",
@@ -357,15 +356,15 @@ export const pathResults: Record<string, PathResult> = {
       "A partner, family member, or friend can do the papers. They cannot get information from DVA until form D9325 is signed by both and approved.",
     doNow: [
       "The permission is chosen with the veteran. Enquire is enough to chase a claim. Act lets you lodge and sign. Act – health covers medical matters only. Receive payments means the money is paid to the helper, so it is only for when the veteran wants that.",
-      "Fill in D9325 together. Both of you sign it.",
-      "Hand it in: upload it in MyService (Representation), or post it to GPO Box 9998, Brisbane QLD 4001.",
-      "While you wait, build the chronology and collect the reports. Do not use the veteran's MyService login.",
+      "D9325 is filled in together and signed by both.",
+      "It is handed in by upload in MyService (Representation), or by post to GPO Box 9998, Brisbane QLD 4001.",
+      "While waiting, a chronology and the reports can be prepared. Do not use the veteran's MyService login.",
     ],
     then: [
-      "When DVA has actioned it, the arrangement shows on both your MyService Representation screens. Act in your own name.",
-      "When you ring DVA, use the [DVA call sheet](/call-sheet) and keep it as the log.",
+      "When DVA has actioned it, the arrangement shows on both MyService Representation screens. A helper with Act permission acts in their own name.",
+      "The [DVA call sheet](/call-sheet) works as the log of a call to DVA.",
       "An ATDP advocate is a different role, through an ex-service organisation that does not charge. The register is advocateregister.org.au.",
-      "If the veteran can no longer manage their affairs, DVA asks for legal and medical evidence, such as an enduring power of attorney, a guardianship or administration order, or a doctor's letter. Questions about those documents go to a solicitor.",
+      "If the veteran can no longer manage their affairs, DVA asks for legal and medical evidence, such as an enduring power of attorney, a guardianship or administration order, or a doctor's letter.",
     ],
     guides: ["helping-a-veteran", "advocates", "foi"],
     playbooks: [],
@@ -394,21 +393,21 @@ export const pathResults: Record<string, PathResult> = {
     letters: ["specialist-brief"],
     contacts: ["MyService", "Advocacy Register"],
     caution:
-      "Liability is the gate. A PI request with no accepted condition will sit. Presumptive still needs a confirmed diagnosis, and only for claims lodged from 1 July 2026.",
+      "Liability, the decision that a condition is service-related, comes before PI. Presumptive still needs a confirmed diagnosis, and only for claims lodged from 1 July 2026.",
   },
   "result-deadline": {
     id: "result-deadline",
-    title: "Count the clock on the letter, not from memory",
+    title: "The clock is on the letter, not in memory",
     summary:
       "The letter is the source. The Deadlines tool is a guide.",
     doNow: [
-      "Find the review-rights paragraph on the letter in front of you. It names who you write to, and how long you have.",
-      "Open the Deadlines tool, pick the decision type that matches that paragraph, and enter the date on the letter.",
+      "The review-rights paragraph on the letter names who to write to and how long applies.",
+      "The Deadlines tool takes the decision type that matches that paragraph and the date on the letter.",
     ],
     then: [
       "If the date on the letter has passed, the review-rights paragraph, or the body it names, says what applies. This site cannot say whether a late application is accepted.",
-      "An ATDP advocate is free for a Veterans’ Review Board or Administrative Review Tribunal matter.",
-      "Only if the letter is about Freedom of Information, and it says practical refusal: you have 14 days. Saying nothing withdraws the request; a reply, including a narrower request, does not.",
+      "ATDP-trained advocates work with ex-service organisations that do not charge a fee for advocacy, including for Veterans’ Review Board and Administrative Review Tribunal matters. DVA says they may ask for a small amount to cover incidental costs.",
+      "Where the letter is a Freedom of Information practical refusal notice, the period is 14 days. Saying nothing withdraws the request; a reply, including a narrower request, does not.",
     ],
     guides: ["appeals-vrb-art", "foi"],
     playbooks: ["disagree-with-decision"],
@@ -418,7 +417,7 @@ export const pathResults: Record<string, PathResult> = {
   },
   "result-medical": {
     id: "result-medical",
-    title: "Medical questions go to the specialist",
+    title: "Medical evidence in a DVA claim",
     summary:
       "DVA decisions turn on the medical evidence: diagnosis, nexus, function and stability.",
     doNow: [
@@ -427,7 +426,7 @@ export const pathResults: Record<string, PathResult> = {
       "The original report is evidence at the VRB.",
     ],
     then: [
-      "For PI, the [permanent impairment guide](/guides/permanent-impairment) covers stability and “reasonable treatment”, which a specialist’s report can address.",
+      "For PI, the [medical evidence guide](/guides/medical-evidence#stable) sets out what GARP M says about stability and interim payments.",
     ],
     guides: ["medical-evidence", "permanent-impairment", "pi-after-liability", "appeals-vrb-art"],
     playbooks: ["dva-wants-more-medical"],
@@ -453,38 +452,38 @@ export const pathResults: Record<string, PathResult> = {
     playbooks: ["restricted-contact", "need-my-file"],
     letters: ["foi-request", "follow-up"],
     contacts: ["Advocacy Register", "Open Arms if you are unwell — 1800 011 046"],
-    caution: "This is usually not a VRB matter. Do not discuss self-harm in the claims mailbox.",
+    caution: "The routes the guides cover are FOI, DDA reasonable adjustments, a written request to DVA, and the Ombudsman. Do not discuss self-harm in the claims mailbox.",
   },
   "result-file": {
     id: "result-file",
-    title: "Look in MyService first. If it is not there, ask for your own file",
+    title: "MyService first, then a request for your own file",
     summary:
       "Your own information is free. One way of asking is faster. The other gives you a right of review if the release is thin.",
     doNow: [
-      "Look in MyService for letters and reports you already have.",
+      "Letters and reports already issued can be in MyService.",
       "If what you need is not there, your own file can be requested. A request that names the documents is narrower than one for “everything”, and a broad request can draw a practical refusal notice.",
     ],
     then: [
       "A personal information request is the faster ask. It has no review if the release is thin.",
-      "A Freedom of Information request is the one with a right of review. Use it for notes, emails, and call recordings. Diary 14 days for an acknowledgement and 30 days for a decision.",
-      "If the personal information release is thin, lodge Freedom of Information for the same documents so the review right attaches.",
-      "If Freedom of Information stalls or blacks out too much, ask for an internal review, then the Information Commissioner.",
+      "A Freedom of Information request is the one with a right of review. It can cover notes, emails and call recordings. FOI has 14 days for an acknowledgement and 30 days for a decision.",
+      "If the personal information release is thin, DVA’s page says a Freedom of Information request may be submitted for a more formal review.",
+      "If Freedom of Information stalls or blacks out too much, the routes are an internal review, then the Information Commissioner.",
     ],
     guides: ["foi"],
     playbooks: ["need-my-file"],
     letters: ["foi-request", "foi-24ab"],
     contacts: ["Information.Access@dva.gov.au", "FOI webform", "PIR webform", "OAIC"],
     caution:
-      "Some sentences may be blacked out. That does not mean the request failed. The letter should name the section, often 47C, 47E, or 47F.",
+      "Some sentences may be blacked out. DVA’s FOI page says information might be redacted, or denied in full, where it is exempt under the FOI Act. A redaction does not mean the request failed. Sections 47C (deliberative processes), 47E (certain operations of agencies) and 47F (personal information) are conditional exemptions an agency can cite, as the OAIC describes them.",
   },
   "result-foi-review": {
     id: "result-foi-review",
     title: "Internal review first, then the Information Commissioner",
     summary: "PIR cannot go to the OAIC. FOI can. Time limits are on the decision letter.",
     doNow: [
-      "Read the FOI decision (or note that none arrived in time — deemed refusal).",
-      "Send the FOI internal review letter to Information.Access@dva.gov.au. Another officer remakes it. 30 days.",
-      "Diary OAIC: 60 days from written notice of an access refusal or charge decision. No fee. Apply on the OAIC site.",
+      "The FOI decision carries the time limits. No decision in time is a deemed refusal.",
+      "The FOI internal review letter goes to Information.Access@dva.gov.au. Another officer remakes the decision, within 30 days.",
+      "OAIC: 60 days from written notice of an access refusal or charge decision. No fee. Applications are made on the OAIC site.",
     ],
     then: [
       "If PIR was the only request, FOI is the route with review rights and a statutory clock.",
@@ -503,9 +502,9 @@ export const pathResults: Record<string, PathResult> = {
     summary:
       "CLIK, the Information Publication Scheme, and the FOI disclosure log are free. Non-personal FOI can attract charges.",
     doNow: [
-      "Search CLIK and DVA’s FOI disclosure log for the policy you think exists.",
+      "CLIK and DVA’s FOI disclosure log hold published policy.",
       "If it is not there, an FOI request for a named instrument, or the documents that guided a named decision type, is narrower than one for “all policy”.",
-      "If DVA quotes a charge, wait for the estimate. You can contend it. Your own personal information is not charged.",
+      "If DVA quotes a charge, an estimate comes first and the charge can be contended. Your own personal information is not charged.",
     ],
     then: ["Internal review and OAIC still apply to FOI refusals and charges."],
     guides: ["foi"],
@@ -519,7 +518,7 @@ export const pathResults: Record<string, PathResult> = {
     id: "result-cdda",
     title: "CDDA is extra harm from bad administration — not a second PI claim",
     summary:
-      "Map incidents to RMG 409, prove causation, cost the loss. Keep the statutory claim running in parallel.",
+      "A CDDA application maps incidents to RMG 409, sets out causation and costs the loss. The statutory claim runs in parallel.",
     doNow: [
       "A CDDA application sets out a timeline and a costed loss, with line items.",
       "The CDDA letter on this site is a template. The application goes to DVA.",
@@ -529,7 +528,7 @@ export const pathResults: Record<string, PathResult> = {
     guides: ["cdda", "delays", "ombudsman"],
     playbooks: ["build-cdda"],
     letters: ["cdda-application"],
-    contacts: ["DVA", "Commonwealth Ombudsman", "Finance RMG 409 (read it)"],
+    contacts: ["DVA", "Commonwealth Ombudsman", "Finance RMG 409"],
     caution:
       "Discretionary. Other remedies first. A later PI lump does not automatically erase a hardship-delay loss — but DVA may take a different view.",
   },
@@ -537,14 +536,14 @@ export const pathResults: Record<string, PathResult> = {
     id: "result-abuse",
     title: "Treatment and compensation are separate routes",
     summary:
-      "NLHC mental health does not need you to prove service caused the condition. Compensation goes to DVA’s abuse team. Reparation is a different door.",
+      "NLHC pays for mental health treatment without a compensation claim. DVA has a dedicated team for new abuse-related compensation claims. The Ombudsman complaint route and National Redress are separate.",
     doNow: [
       "If you are unsafe: 000. Open Arms 1800 011 046. 1800RESPECT 1800 737 732.",
-      "Get Non-Liability Health Care / White Card mental health running — 1800 VETERAN or NLHC@dva.gov.au. This is not the compensation claim.",
-      "If you want compensation, ask for the specialised sexual and physical abuse team and a social-worker contact. A statutory declaration can support the incident.",
+      "DVA’s page says Non-Liability Health Care (NLHC) can pay for treatment of any mental health condition, and is separate from a compensation claim. It gives 1800 VETERAN (1800 838 372) and NLHC@dva.gov.au.",
+      "DVA’s page says a dedicated team manages all new abuse-related compensation claims, a social worker can be the single point of contact, and a credible statutory declaration is accepted as sufficient evidence of abuse in the absence of contradictory information.",
     ],
     then: [
-      "Defence Force Ombudsman reparation and National Redress are separate from DVA compensation.",
+      "DVA’s page says the Defence Abuse Response Taskforce and Defence Force Ombudsman reparation schemes are closed. The Ombudsman takes complaints of abuse, and the National Redress Scheme is separate. Both are separate from DVA compensation.",
       "Do not put incident detail into an AI tool or this site’s feedback form.",
     ],
     guides: ["abuse-support", "hardship-asp", "advocates"],
@@ -557,7 +556,7 @@ export const pathResults: Record<string, PathResult> = {
       "NLHC@dva.gov.au",
     ],
     caution:
-      "Incident detail goes to DVA’s specialised team, not a general claims inbox.",
+      "Veteran Assist does not investigate abuse and does not lodge claims.",
   },
 };
 

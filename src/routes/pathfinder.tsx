@@ -49,7 +49,7 @@ function PathfinderPage() {
     setId(prev);
   }
 
-  const stepLabel = useMemo(() => (result ? "Your next moves" : "A few questions"), [result]);
+  const stepLabel = useMemo(() => (result ? "The process" : "A few questions"), [result]);
 
   async function copySteps() {
     if (!result) return;
@@ -61,7 +61,7 @@ function PathfinderPage() {
       plain(result.summary),
       "This summarises DVA’s published process for the answers you gave. It is general information, not advice on what to do.",
       "",
-      "Next steps",
+      "The process",
       ...result.doNow.map((item, i) => `${i + 1}. ${plain(item)}`),
     ];
     if (result.then.length) {
@@ -112,7 +112,7 @@ function PathfinderPage() {
             </p>
           </div>
           <div className="rounded-md border border-forest/30 bg-info-bg p-5">
-            <p className="text-sm font-semibold tracking-wide text-forest uppercase">Next steps</p>
+            <p className="text-sm font-semibold tracking-wide text-forest uppercase">The process</p>
             <ol className="mt-2 space-y-2">
               {result.doNow.map((item, i) => (
                 <li key={item} className="flex gap-3 type-body">

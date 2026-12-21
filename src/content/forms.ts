@@ -14,7 +14,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D2051",
     number: "D2051",
-    task: "Lodge a new MRCA claim or reassessment on paper. Not if an advocate is helping: they must lodge it online in MyService",
+    task: "Paper form for a new MRCA claim or reassessment. When an advocate is helping, they lodge it online in MyService",
     aliases: ["Form D2051", "form D2051", "D2051", "liability claim form", "MRCA claim form"],
     title: "Claim for Liability and/or Reassessment of Compensation",
     href: "https://www.dva.gov.au/sites/default/files/2021-08/d2051.pdf",
@@ -32,7 +32,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D0503",
     number: "D0503",
-    task: "Apply for Service Pension (eligibility)",
+    task: "Service Pension claim, Part A (eligibility)",
     aliases: ["Form D0503", "form D0503", "D0503", "service pension form"],
     title: "Claim for Service Pension — Part A Eligibility",
     href: "https://www.dva.gov.au/sites/default/files/dvaforms/d0503.pdf",
@@ -50,7 +50,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D0507",
     number: "D0507",
-    task: "Establish qualifying service (Commonwealth or Allied veteran)",
+    task: "Qualifying service claim (Commonwealth or Allied veteran)",
     aliases: ["Form D0507", "form D0507", "D0507", "qualifying service form"],
     title: "Claim to Determine Qualifying Service by a Commonwealth or Allied Veteran",
     href: "https://www.dva.gov.au/sites/default/files/dvaforms/d0507.pdf",
@@ -68,7 +68,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D1360",
     number: "D1360",
-    task: "Claim incapacity payments (you cannot work, or can work less)",
+    task: "Incapacity payments claim (unable to work, or able to work less)",
     aliases: ["Form D1360", "form D1360", "D1360"],
     title: "Claim for Incapacity for Service/Work",
     href: "https://www.dva.gov.au/sites/default/files/dvaforms/d1360.pdf",
@@ -85,7 +85,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D0800",
     number: "D0800",
-    task: "Claim travel costs for treatment or a claim",
+    task: "Travel costs claim (for treatment or a claim)",
     aliases: ["Form D0800", "form D0800", "D0800", "D800"],
     title: "Claim for Travelling Expenses",
     href: "https://www.dva.gov.au/sites/default/files/dvaforms/d0800.pdf",
@@ -94,7 +94,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D9325",
     number: "D9325",
-    task: "Appoint someone to help with your DVA business",
+    task: "Appointing a representative for DVA business",
     aliases: ["Form D9325", "form D9325", "D9325"],
     title: "Appoint a third party to represent a DVA client",
     href: "https://www.dva.gov.au/sites/default/files/dvaforms/d9325.pdf",
@@ -112,7 +112,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D9319",
     number: "D9319",
-    task: "Claim household services",
+    task: "Household services claim",
     aliases: ["Form D9319", "form D9319", "D9319"],
     title: "Claim for Household Services",
     href: "https://www.dva.gov.au/sites/default/files/dvaforms/d9319.pdf",
@@ -121,7 +121,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D1351",
     number: "D1351",
-    task: "Claim attendant care",
+    task: "Attendant care claim",
     aliases: ["Form D1351", "form D1351", "D1351"],
     title: "Attendant Care Services Claim Form",
     href: "https://www.dva.gov.au/sites/default/files/dvaforms/d1351.pdf",
@@ -130,7 +130,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D0307",
     number: "D0307",
-    task: "Claim the one-off funeral benefit",
+    task: "One-off funeral benefit claim",
     aliases: ["Form D0307", "form D0307", "D0307", "funeral benefit form", "funeral claim"],
     title: "Claim for Funeral Benefit",
     href: "https://www.dva.gov.au/sites/default/files/dvaforms/d0307.pdf",
@@ -139,7 +139,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D2053",
     number: "D2053",
-    task: "Claim compensation or funeral costs for dependants after a death",
+    task: "Dependants’ claim for compensation or funeral costs after a death",
     aliases: ["Form D2053", "form D2053", "D2053", "dependants claim"],
     title: "Claim for Compensation for Dependants of Deceased Members",
     href: "https://www.dva.gov.au/sites/default/files/2023-01/d2053_0.pdf",
@@ -148,7 +148,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D8601",
     number: "D8601",
-    task: "Ask for your DVA file (paper form)",
+    task: "DVA file request (paper form)",
     aliases: ["Form D8601", "form D8601", "D8601"],
     title: "Information Access Application",
     href: "https://www.dva.gov.au/sites/default/files/2023-10/d8601.pdf",
@@ -156,7 +156,7 @@ export const officialForms: OfficialForm[] = [
   },
   {
     id: "foi-webform",
-    task: "Ask for your DVA file (FOI, online)",
+    task: "DVA file request (FOI, online)",
     aliases: ["DVA FOI webform", "FOI webform"],
     title: "DVA FOI request",
     href: "https://www.dva.gov.au/node/22523",
@@ -164,7 +164,7 @@ export const officialForms: OfficialForm[] = [
   },
   {
     id: "pir-webform",
-    task: "Ask for your personal information (online)",
+    task: "Personal information request (online)",
     aliases: ["PIR webform", "DVA PIR webform"],
     title: "Personal Information Request",
     href: "https://www.dva.gov.au/personal-information-request-form",
@@ -172,7 +172,7 @@ export const officialForms: OfficialForm[] = [
   },
   {
     id: "feedback-form",
-    task: "Complain about DVA, or give feedback",
+    task: "DVA complaint or feedback form",
     aliases: ["DVA feedback form"],
     title: "DVA feedback / complaints",
     href: "https://www.dva.gov.au/about-us/contact-us/feedback-form/feedback",
@@ -181,7 +181,7 @@ export const officialForms: OfficialForm[] = [
   {
     id: "D1328",
     number: "D1328",
-    task: "Provider form: ask DVA to approve a treatment before it is given",
+    task: "Provider form: prior approval of a treatment before it is given",
     aliases: ["Form D1328", "form D1328", "D1328"],
     title: "Treatment Prior Financial Approval Request",
     href: "https://www.dva.gov.au/node/12054",
@@ -216,7 +216,7 @@ export const officialForms: OfficialForm[] = [
   },
   {
     id: "mepi-webform",
-    task: "Get back money you paid for treatment your card should have covered",
+    task: "Reimbursement of money paid for treatment the card should have covered",
     aliases: ["MEPI webform", "MEPI", "D1181", "Form D1181"],
     title: "MEPI — reimbursement of privately incurred medical expenses",
     href: "https://www.dva.gov.au/node/23260",

@@ -23,6 +23,81 @@ This repository is public. The publisher is not named. Read this before any comm
 
 ---
 
+## 0. Start here: the working agreement
+
+This section describes how the main reviewer (Claude, working with the owner) operates on this repo. If you are Grok or any other agent, work the same way, so that the owner gets the same kind of result whoever did the work. Read it first. Sections 1 to 13 give the detail.
+
+### 0.1 Read in this order
+
+1. This file, all of it. Then [CONTRIBUTING.md](CONTRIBUTING.md).
+2. `SOURCE_WATCH_RULES` at the bottom of `src/content/source-watch.ts`.
+3. `git log --since="14 days ago"` and the open pull requests, so you do not undo or repeat someone's fix.
+4. The files for the area you are about to touch (section 3).
+
+If you cannot read one of these, say so at the top of your report and do not carry on as if you had.
+
+### 0.2 The loop for every task
+
+1. **Say what you are about to do** in one sentence, then make a short task list and keep it current.
+2. **Read before you write.** Open the official page yourself. A search snippet, a summary, an earlier chat, a handover note, another assistant's output and this file's own "verified" notes are claims to check, not facts.
+3. **Label every claim you rely on** as *Verified* (you read that sentence on that page, and you recorded the page's own date or section), *Inference* (you worked it out from what you read), or *Unverified* (you could not open or read the source). Never say "verified", "confirmed" or "all good" about anything you did not read.
+4. **Use the right source.** In order of weight: the text of the Act (legislation.gov.au), DVA's own page, DVA's policy manuals (CLIK), other official bodies (AEC, Parliament, OAIC, ART, VRB, Ombudsman, the states), and only then anything else. News stories, wire copies, wikis and social media are leads, never the citation for a fact on the site. A copy of an official statement on another site stays *Unverified* until the publisher's own page has been read.
+5. **Record the page's own date.** A page with no date is a weak source: say so where the claim is made (for example "page shows no date") and note it. A page older than the claim needs, or contradicted by a newer official page, loses to the newer page, and the text says which one it follows. Never describe an undated page as "current".
+6. **Never guess a URL.** Find it from the page's own links or by searching. A link that works only through a redirect to a moved page is out of date; use the final address.
+7. **Never state a figure, form number, deadline, section, office-holder or party from memory.** Open the page, today.
+8. **Fix every copy of a fact** (section 4, step 5). Titles, labels, button text, search entries, the glossary and the Pathfinder count as text.
+9. **Close every finding.** Each one ends as exactly one of: *fixed in this pull request*; *needs the owner's decision*, with the exact proposed wording written out; *blocked*, with what you tried; or *not an issue*, with what you read that shows it. Do not leave anything as "noted" or "for later". Fix a whole area in one pull request, not a trickle of small ones.
+10. **Check your own work.** Run the tests and a syntax check on every edited file. Then read your whole diff as if someone else wrote it: for each sentence you added or changed, point to the page that supports it, or delete the sentence. Ask for an independent read where one is available, and say in the pull request whether it happened.
+11. **Edit safely.** For a batch of edits, use a script that replaces an exact string and fails, writing nothing, unless every expected string is found exactly once. Re-run the tests after.
+12. **Report** in the shape in section 10.
+
+### 0.3 How to write
+
+- State what a rule, form, deadline or process is, and what DVA's page says. Do not tell the reader what to do (section 13). Crisis numbers and privacy-protection lines are the exceptions and stay as direct lines.
+- Lean text: tighten or replace before you add. If the reader's question is already answered, link to it.
+- No quantifiers without a source ("most", "usually", "often", "almost nobody"), unless the quantifier is DVA's own words, attributed to DVA.
+- MRCA dollar rates come from `src/content/rates.ts` only. Never type one into a guide, glossary entry, search entry or page.
+- Paraphrase DVA text. Do not paste it, and do not quote more than a few words.
+- Australian English. Plain words. No names of private individuals. The publisher stays anonymous: no personal details about the owner in the repo, the site, commits or pull request text.
+- Nothing that could be read as tracking visitors.
+
+### 0.4 How to talk to the owner
+
+- Lead with the weakest point in the owner's position or in your own work. If a question rests on a false premise, say so first.
+- No confidence ratings, percentages, odds or scores unless they come from a document you name. If a number needs inputs you do not have, list the inputs.
+- Never write "it is not in my material" unless you say what you searched and what you left out. Otherwise write "not searched" or "search incomplete".
+- Give the other side's strongest argument before recommending anything. Keep "arguable" separate from "likely".
+- Default to analysis. Draft correspondence only when asked. Nothing is sent to anyone without the owner's go-ahead.
+- One short note on limits is enough. Do not use "see a lawyer" in place of an answer.
+- No one's personal matter, file or details ever appear in this repo, a commit, a pull request or the site.
+
+### 0.5 What may and may not be changed without asking
+
+- **You may change:** wording and facts in `src/content/*` and the text in `src/routes/*.tsx`; the tests in `scripts/` that pin that wording (move them with the text and say so); `source-watch.ts`; `recent-changes.ts`.
+- **Stop and ask** (section 11): the privacy page, the terms, the footer disclaimer, the Australian Consumer Law box, the "not a law firm / not an ATDP practice" and "estimate, not an entitlement" lines, anything `scripts/legal.test.mjs` protects; code logic, styling, dependencies and configuration; anything in Vercel, Neon or GitHub settings; anything that changes what the privacy page says or costs money.
+- **Never:** put anything that identifies the owner (name, email address, location, service history, accounts or handles) in the repo, a commit, a pull request or the site; commit with any identity other than the one in "Publishing identity" above; push to `main`, merge a pull request, delete a branch you did not create, print or store a secret, read or copy visitor feedback, submit the feedback form, type claim numbers or personal details anywhere, or work around a block with a mirror, cache or copy.
+- `DATABASE_URL`, `RATE_LIMIT_SECRET` and the feedback review code live in Vercel only. Do not ask for them.
+- **Commit identity.** Use only the author and committer given in "Publishing identity" at the top of this file. Confirm with `git log --format='%an <%ae> | %cn <%ce>'` before pushing.
+
+### 0.6 The weekly rhythm (so you do not duplicate it)
+
+Two scheduled Claude checks share one tracking document, which the owner can paste to you.
+
+- **Monday, "has the world changed?"**: every `source-watch.ts` item against its official page, every external link, the live site and tools in a browser, CI, Vercel errors, open pull requests, and the privacy page against the code. It opens a pull request (`watch/YYYY-MM-DD`) only for a fact an official page changed.
+- **Thursday, "is what each page says right?"**: a line-by-line read of one of six chunks of the site per week, fixed completely in one pull request (`deep/chunk-N-YYYY-MM-DD`). The chunks: (1) getting started; (2) assessment and the VETS Act, `/transition`, `/calculator`; (3) money; (4) care and support, postcode and people; (5) appeals, complaints and delay, deadlines, letters and playbooks; (6) tools and navigation, glossary, search, forms. Six weeks covers the site, inside the 50-day freshness limit.
+- If you are asked to review an area, check the open pull requests first. If a scheduled check has already fixed or flagged it, build on that instead of repeating it.
+
+### 0.7 Decisions already made (do not reopen without a reason)
+
+- Pathfinder's result block is labelled "The process" and lists steps in DVA's process as statements, with template questions (10 December 2026).
+- The Advocacy Register lists ex-service organisations with ATDP-trained advocates, not individual advocates (DVA "What is an advocate?", updated 13 October 2026). Say "the register lists organisations".
+- Redemption under MRCA section 138 is at a weekly amount at or below the ceiling in `rates.ts` (the Act says "or less"). The "45 weeks" point is from DVA's incapacity policy manual (CLIK 11.5, no page date shown), not the Act.
+- The "calculation sheet" claim is gone: no DVA source says one is sent. A written question can ask DVA for its workings.
+- Crisis lines, the privacy page's "do not type claim numbers into Feedback", the footer disclaimer and the deadline warning on `/terms` stay as direct lines until the owner decides otherwise.
+- Known weak sources, noted once and not re-raised unless the page changes: DVA's CDDA page (5 June 2024, still names the AAT); Finance's CDDA scheme page and the Ombudsman pages (no date shown); the VRB "how to apply" page (no date, and "later this year" with no year); CLIK pages (no date shown); RMG 409 (17 November 2022).
+
+---
+
 ## 1. The six rules that matter most
 
 1. **Pull requests only. Never push to `main`.** Pull the latest `main`, make a branch, open a pull request, wait for CI. A direct push fails the "Direct push alarm" and emails the person who pushed. Seven direct pushes on 26 and 29 October 2026 shipped a dead form link and a broken regex because no check ran on them.
@@ -186,7 +261,7 @@ These are here so you do not repeat them. They can change. Re-open the official 
 1. **Preview:** this public repository has no hosting preview. Do not connect Vercel or any other host to get one (see "Publishing identity"). Check the pages you can run locally, at phone width and desktop width, and say what you looked at. If you could not run it, say that.
 2. **After the merge:** the live site can show an old cached page for a while. Add a cache-buster (`?v=2`) when you look. Confirm the change is live, not just merged.
 3. **For a full site check:** every guide, letter, playbook and static page loads. A nonexistent address shows the "Page not found" page. External links: CI's `links` run shows broken links and lists the ones needing a manual look. Console errors. Phone layout of the pages you touched. Report which of these you did and which you did not.
-   A full-spectrum check also runs every week as a scheduled task (Mondays, Sydney time). It reads the live site, tries the calculators, compares the privacy page with the code, scans for advice-style wording, and re-reads the sources in `source-watch.ts`. It opens a pull request only for facts the official pages changed (branch `watch/YYYY-MM-DD`); everything else it reports to the owner. Review its pull requests like any other (section 5).
+   Two scheduled checks run every week (Sydney time); section 0.6 says what each covers. Monday reads the live site, tries the calculators, compares the privacy page with the code, and re-reads the sources in `source-watch.ts`. It opens a pull request only for facts the official pages changed (branch `watch/YYYY-MM-DD`). Thursday reads one chunk of the site line by line and fixes it in one pull request (branch `deep/chunk-N-YYYY-MM-DD`). Both report what needs the owner. Review their pull requests like any other (section 5).
 4. **Reviewing someone else's changes** (Grok's or mine): list the commits (`git log`), open each diff, and check each factual line against its official page. Check whether each commit came through a pull request (`gh api repos/<owner>/<repo>/commits/<sha>/pulls`) and whether CI ran. Open every new link. Search for the same fact elsewhere in `src/`. Report by severity: wrong on the live site now; smaller problems; confirmed fine; process.
 
 ---
@@ -194,7 +269,7 @@ These are here so you do not repeat them. They can change. Re-open the official 
 ## 9. Promises the site keeps (never break these)
 
 - It costs nothing to run. No paid services, no AI keys, nothing sent to an AI company. Do not add a feature that needs one.
-- No accounts. No tracking cookies. Analytics are anonymous page views with query strings removed. The privacy page must stay accurate. If you change what the site collects or sends, update `/privacy` and the terms in the same pull request.
+- No accounts. No tracking cookies. No analytics scripts. The only usage figure is a daily count of full page loads per page (`server/middleware/page-count.ts`): page, date and number, nothing about the visitor. The privacy page must stay accurate. If you change what the site collects or sends, update `/privacy` and the terms in the same pull request.
 - No secrets in the repo, in a commit message, in a pull request, in logs or in chat. `DATABASE_URL`, `RATE_LIMIT_SECRET` and `FEEDBACK_REVIEW_CODE` live in Vercel only. Never ask for, print, store or paste the feedback review code.
 - Do not use someone's personal credentials for anything beyond the task. Do not create accounts or connect new paid services.
 - Feedback left through the site is the visitor's. Do not copy it anywhere.
@@ -259,7 +334,8 @@ The person who runs this site is not a lawyer, and no solicitor has reviewed the
 - Write "the rule is…", "DVA's page says…", or "a written question can ask DVA for…". Do not write "you should appeal", "you are entitled", "DVA must", "do not sign", "do not tough it out", "the highest-leverage move" or "get it in writing before you cancel".
 - Plain procedure is fine when it is DVA's own process: "the claim form is D9319, emailed to hhs@dva.gov.au". Safety lines are fine: crisis numbers, "do not paste your file into an AI", "do not share your MyService login".
 - Never write a quantifier you cannot source ("most veterans never claim it", "the usual fight"). If DVA does not publish the figure, leave the claim out.
-- The Pathfinder's "Next steps" and `transition.tsx`'s "Asking DVA" blocks list steps in DVA's process and templates for written questions. Keep them in that form.
+- The owner's principle (2 December 2026): "Nothing on the Veteran Assist website should be able to be construed as an 'instruction' from us. We are simply presenting the facts, DVA processes, pathways and official information in such a way that it is easy for veterans to navigate the sometimes ambiguous labyrinth that is the DVA and any other associated pathways." So write what a rule, form or process is ("the form goes to hhs@dva.gov.au", "the letter names the review rights"), not what the reader should do ("check", "use", "lodge", "keep", "ask"). Tool labels and buttons ("Copy the letter") and safety lines are the exceptions.
+- The Pathfinder's "The process" block and `transition.tsx`'s "Asking DVA" blocks list steps in DVA's process and templates for written questions. Keep them in that form, written as statements of the process under the principle above.
 - Never promise or predict an outcome ("you will win", "this will be approved"). The AI guide already tells readers to ban those phrases. Hold the site to the same standard.
 - Every page that gives a time limit must send the reader to their decision letter as the clock. Never say or imply that a person's deadline can be extended, or has passed.
 - Calculators and tools give an estimate from what the visitor typed. Keep the "estimate, not an entitlement" wording on them.

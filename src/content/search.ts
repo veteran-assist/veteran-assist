@@ -1221,7 +1221,7 @@ add({
 
 add({
   href: "/transition#baseline",
-  title: "The baseline, and the five-point gate",
+  title: "The baseline, and the five-point requirement",
   kind: "Page",
   where: "What changed on 1 July 2026",
   heading: "baseline five-point gate Chapter 26 GARP M",
@@ -1230,11 +1230,11 @@ add({
 
 add({
   href: "/transition#liability",
-  title: "Liability and impairment are two claims",
+  title: "Liability and impairment claims",
   kind: "Page",
   where: "What changed on 1 July 2026",
-  heading: "liability claim impairment claim separate lodgement dates",
-  text: "A liability claim and a permanent impairment claim have separate numbers and separate lodgement dates. Which Guide applies to a later impairment claim on an earlier DRCA liability is not settled.",
+  heading: "liability claim impairment claim separate DRCA MRCA lodgement dates",
+  text: "Under the MRCA, liability and permanent impairment are separate steps. Under the DRCA, DVA says a claim lodged before 1 July 2026 and accepted has its impairment lump sum decided under the DRCA, and a later claim for increased impairment is assessed under the MRCA.",
 });
 
 add({
@@ -1283,14 +1283,14 @@ const PAGES: Omit<Section, "kind">[] = [
     href: "/",
     title: "Home",
     heading: "Home Veteran Assist start",
-    text: "Independent DVA field guide for Australian veterans. Pick what is happening: new to DVA, waiting on a claim, a decision you disagree with, money is tight. DVA processing times.",
+    text: "Independent DVA field guide for Australian veterans. Starting points: new to DVA, waiting on a claim, a decision you disagree with, money is tight. DVA processing times.",
   },
   {
     href: "/pathfinder",
     exact: ["pathfinder", "next steps", "what do i do"],
     title: "Pathfinder",
     heading: "Pathfinder what do I do next steps",
-    text: "Answer a few questions about what is happening and get the next steps in order. Waiting on a claim, a decision you disagree with, money is tight, getting your file, restricted contact, abuse in service.",
+    text: "A few questions about what is happening, then the next steps in order. Waiting on a claim, a decision you disagree with, money is tight, getting your file, restricted contact, abuse in service.",
   },
   {
     href: "/deadlines",
@@ -1305,7 +1305,7 @@ const PAGES: Omit<Section, "kind">[] = [
     ],
     title: "Deadlines: what clock am I on?",
     heading: "Deadlines time limit clock due date how long to appeal",
-    text: "Count the review window from your decision letter. VRB 12 months, ART 3 months after the VRB, FOI and Information Commissioner time limits, SRDP election. Three months is not 90 days.",
+    text: "The review window is counted from the decision letter. VRB 12 months, ART 3 months after the VRB, FOI and Information Commissioner time limits, SRDP election. Three months is not 90 days.",
   },
   {
     href: "/transition",
@@ -1319,14 +1319,14 @@ const PAGES: Omit<Section, "kind">[] = [
     title: "Before you act on a 1 July change",
     where: "What changed on 1 July 2026",
     heading: "before you act",
-    text: "Get the calculation in writing, check which Act and which Guide apply, and talk to an advocate before you withdraw, re-lodge or elect.",
+    text: "Your own decision letter carries your review rights and your deadline. ATDP-accredited advocates do not charge a fee for advocacy. Open Arms 1800 011 046, 24 hours.",
   },
   {
     href: "/transition#withdrew",
     title: "If a claim was withdrawn before 1 July 2026",
     where: "What changed on 1 July 2026",
     heading: "withdrew withdrawn claim re-lodge relodge",
-    text: "If a condition was withdrawn before 1 July 2026, ask which Act and which Guide apply before you re-lodge.",
+    text: "A claim lodged from 1 July 2026 is determined under the MRCA. A written question can ask which Act and which Guide apply to a new claim for a condition withdrawn earlier.",
   },
   {
     href: "/calculator",
@@ -1405,14 +1405,14 @@ const PAGES: Omit<Section, "kind">[] = [
     title: "Find local support",
     heading:
       "postcode local support near me local member MP senator advocate RSL Veterans and Families Hub",
-    text: "Enter a postcode to find your federal and state members of parliament, senators, advocates on the register, RSL, Legacy, Veterans' and Families Hubs, Open Arms centres and council.",
+    text: "Enter a postcode to find your federal and state members of parliament, senators, ex-service organisations on the Advocacy Register, RSL, Legacy, Veterans' and Families Hubs, Open Arms centres and council.",
   },
   {
     href: "/glossary",
     exact: ["glossary", "acronyms", "jargon", "meanings"],
     title: "Glossary",
     heading: "glossary acronyms meaning what does it mean jargon",
-    text: "Plain-English meanings of DVA terms and acronyms: MRCA, DRCA, VEA, SRDP, TPI, GARP M, WPI, NLHC, VRB, ART, FOI, PIR, CDDA, SPOC, ASP.",
+    text: "Plain-English meanings of DVA terms and acronyms: MRCA, DRCA, VEA, SRDP, GARP M, WPI, NLHC, VRB, ART, FOI, PIR, CDDA, SPOC, ASP.",
   },
   {
     href: "/file",
@@ -1447,7 +1447,7 @@ const PAGES: Omit<Section, "kind">[] = [
     exact: ["privacy", "privacy policy"],
     title: "Privacy",
     heading: "privacy data personal information what is stored delete",
-    text: "What this site stores and what stays in your browser. Feedback notes, anonymous visit counts, no tracking cookies, how to ask for deletion.",
+    text: "What this site stores and what stays in your browser. Feedback notes, a daily count of page loads per page, no analytics scripts, no tracking cookies, how to ask for deletion.",
   },
   {
     href: "/terms",

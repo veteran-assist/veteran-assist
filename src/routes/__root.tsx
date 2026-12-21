@@ -1,7 +1,6 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, Link } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/app-shell";
 import { Toaster } from "sonner";
-import { Analytics } from "@vercel/analytics/react";
 import appCss from "../styles.css?url";
 
 import { APP_NAME } from "@/lib/brand";
@@ -62,25 +61,6 @@ function RootDocument() {
         </AppShell>
         <Toaster richColors position="top-center" />
         <Scripts />
-        {/* Vercel Web Analytics: anonymous page-view counts, no cookies. The loader
-            inserts a same-origin script (/_vercel/insights/script.js). script-src
-            'self' allows it. It is not an inline script, so it needs no nonce.
-            Production only; the privacy page describes it. Enable it in the Vercel
-            project's Analytics tab. The beforeSend hook drops query strings before
-            sending: /deadlines can carry a decision-letter date and /postcode a
-            postcode, and only the page itself should be counted. */}
-        <Analytics
-          beforeSend={(event) => {
-            try {
-              const url = new URL(event.url);
-              url.search = "";
-              url.hash = "";
-              return { ...event, url: url.toString() };
-            } catch {
-              return null;
-            }
-          }}
-        />
       </body>
     </html>
   );

@@ -61,8 +61,8 @@ function LetterPage() {
       <LegalNotice title="You copy. You send. We never lodge." className="mt-6">
         <p>
           Filled in on this device only. Copy the letter and send it yourself. Veteran Assist never
-          receives the text and does not lodge it for you. Check names, dates, and time limits
-          before you send — this is a starting point, not a lawyer’s draft.
+          receives the text and does not lodge it for you. Names, dates and time limits are the
+          sender’s to check — this is a starting point, not a lawyer’s draft.
         </p>
       </LegalNotice>
       <SolicitorNote className="mt-4" />

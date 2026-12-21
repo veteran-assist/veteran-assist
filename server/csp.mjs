@@ -1,7 +1,7 @@
 /**
  * Response policy. script-src is this origin plus a per-request nonce.
- * Do not add 'strict-dynamic': it would ignore 'self', and the analytics
- * loader inserts a same-origin script after the page loads.
+ * Do not add 'strict-dynamic': it would ignore 'self', which the site's own
+ * scripts rely on.
  * style-src keeps 'unsafe-inline' for React style attributes.
  */
 export const HSTS_VALUE = "max-age=63072000; includeSubDomains; preload";

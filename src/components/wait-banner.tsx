@@ -13,7 +13,7 @@ const days = (v: number | null) => (v == null ? "Not published" : `${v} days`);
 function Tile({ row }: { row: ProcessingStream }) {
   const rows: [string, string][] = [
     ["To allocate (average)", days(row.allocateDays)],
-    ["To process (average, last 12 months)", days(row.processDays)],
+    ["Total time (received and determined, last 12 months)", days(row.processDays)],
     ["Age of files still waiting (average)", days(row.outstandingAgeDays)],
   ];
   const flow: string[] = [];
@@ -66,9 +66,8 @@ export function WaitBanner() {
             across the four streams DVA reports, as at {t.asAt}
           </p>
           <p className="mx-auto mt-3 max-w-2xl type-body text-paper/85">
-            DVA does not publish this as one total. It is the four counts below added together, from
-            DVA’s own processing-times page. It leaves out rehabilitation, incapacity and treatment
-            work.
+            It is the four counts below added together, and DVA’s data file gives the same total on
+            its summary sheet. It leaves out rehabilitation, incapacity and treatment work.
           </p>
         </div>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -77,9 +76,10 @@ export function WaitBanner() {
           ))}
         </ul>
         <p className="mt-4 max-w-3xl type-body text-ink-soft">
-          These are averages, not promises. Process time includes allocation and leaves out time DVA
-          is waiting on you or someone else. “Age of files still waiting” is a different measure from
-          “to process”, so do not compare the two. {t.presumptiveNote}{" "}
+          These are averages, not promises. “Total time” is the average for claims received and
+          determined in the last 12 months. It includes time to allocate and time DVA was waiting for
+          information. “Age of files still waiting” is a different measure, so the two are not
+          compared. {t.presumptiveNote}{" "}
           <Link
             to="/guides/$slug"
             params={{ slug: "presumptive-liability" }}

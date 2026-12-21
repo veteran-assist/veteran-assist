@@ -8,9 +8,8 @@
  * attributes. connect-src stays 'self'. No third-party hosts.
  *
  * The nonce lives only for this request. getRouter() reads it while the page
- * is rendered and TanStack copies it onto the inline scripts. Vercel Web
- * Analytics inserts a same-origin script (/_vercel/insights/script.js), which
- * 'self' already allows. It is not an inline script.
+ * is rendered and TanStack copies it onto the inline scripts. The site loads
+ * no analytics script.
  *
  * HSTS carries the preload token. Serving it does not add the domain to the
  * browser preload list. That is a separate submission, and removal takes months.

@@ -19,7 +19,7 @@ function TermsPage() {
         DVA. These terms apply when you use the site. If you do not agree with them, please do
         not use it.
       </p>
-      <p className="mt-2 text-sm text-muted">Last updated 30 October 2026.</p>
+      <p className="mt-2 text-sm text-muted">Last updated 10 December 2026.</p>
 
       <LegalNotice title="Australian Consumer Law is not excluded." className="mt-8">
         <p>
@@ -75,11 +75,11 @@ function TermsPage() {
           Time limits, eligibility, and rates live on your decision letter and on official pages.
           If this site and the letter disagree, the letter and the law win. Missing a review
           window, sending an incomplete form, or relying on a page that has gone stale is a risk
-          you carry — not a retainer with us. Use an{" "}
+          you carry — not a retainer with us. On a live or time-critical matter, an{" "}
           <a className="text-forest underline" href="https://www.advocateregister.org.au/">
             ATDP-accredited advocate
           </a>{" "}
-          or a lawyer on a live or time-critical matter if you can.
+          or a lawyer can help with a claim in a way this site cannot.
         </p>
         <p className="font-semibold text-ink">
           If a deadline is close, or may already have passed, do not wait on this site. Check your
@@ -192,7 +192,7 @@ function TermsPage() {
       <section className="mt-10 space-y-4 type-body text-ink-soft">
         <h2 className="font-display text-2xl font-semibold text-ink">Use of the site</h2>
         <p>
-          Use it to understand process and to prepare your own correspondence. Do not use it to
+          The site is for understanding process and preparing a person’s own correspondence. Do not use it to
           impersonate anyone, to harvest other veterans’ details, or to attack DVA staff. We may
           change or take down pages without notice.
         </p>

@@ -52,7 +52,7 @@ ${v(values, "fullName")}
   {
     slug: "follow-up",
     title: "Follow-up on unanswered correspondence",
-    summary: "A second (or third) chase that records the silence without sounding like a barrage.",
+    summary: "A second or third letter that refers to the earlier correspondence, what was asked, and the business days without a substantive reply.",
     to: "The same contact as the last letter",
     relatedGuides: ["delays", "contact-restrictions"],
     fields: [
@@ -215,8 +215,8 @@ ${v(values, "fullName")}
   {
     slug: "cdda-application",
     title: "CDDA application to DVA",
-    summary: "A skeleton that maps facts to RMG 409 and forces a quantum table. Replace every placeholder with documents.",
-    to: "DVA (CDDA / legal / the address on DVA’s CDDA information)",
+    summary: "A skeleton laid out as DVA’s page describes an application: defective administration, detriment and its calculation, causation.",
+    to: "cdda@dva.gov.au, or Department of Veterans’ Affairs, GPO Box 9998, Brisbane QLD 4001 (Discretionary Claims and External Reviews, Dispute Resolution Branch)",
     relatedGuides: ["cdda", "delays"],
     fields: [
       { key: "fullName", label: "Your full name", placeholder: "Alex Taylor", required: true },
@@ -253,7 +253,7 @@ But for the administration described above, this detriment would not have occurr
 ${v(values, "contain")}
 
 5. Other remedies
-I have pursued (or am pursuing) the underlying compensation decisions through DVA and, where available, the Veterans’ Review Board. Those processes do not compensate the administrative detriment described here.
+The underlying compensation decisions, and any review of them by DVA, the Veterans’ Review Board or the ART, are at this stage: [to complete].
 
 6. Outcome sought
 An assessment of this application on the papers, a written decision with reasons, and payment of compensation sufficient to restore me — as far as money can — to the position I would have been in if the defective administration had not occurred.
@@ -283,7 +283,7 @@ Please provide written reasons and workings covering:
 
 ${v(values, "want")}
 
-In particular, if a treating specialist report was not followed, please say whether an AHPRA-registered practitioner reviewed the file and, if so, identify the report. If an offset was applied, please provide the arithmetic (normal weekly earnings, step-down, each offset amount, and the weekly result).
+In particular, if a treating specialist report was not followed, please say whether a medical practitioner reviewed the file and, if so, identify the report. If an offset was applied, please provide the arithmetic (normal weekly earnings, step-down, each offset amount, and the weekly result).
 
 I need this to consider review rights. Please send it electronically.
 
@@ -388,8 +388,8 @@ ${v(values, "fullName")}
     slug: "vrb-holding",
     title: "VRB holding application",
     summary:
-      "Protect the time limit this week. You can supplement the medical case later. The letter is the clock — count it on Deadlines first.",
-    to: "reviews@vrb.gov.au or the VRB Justice Portal (vrb.gov.au/how-apply)",
+      "A short application for review that can be added to later. The letter is the clock, and the Deadlines tool counts it.",
+    to: "reviews@vrb.gov.au (vrb.gov.au/how-apply)",
     relatedGuides: ["appeals-vrb-art", "medical-evidence"],
     fields: [
       { key: "fullName", label: "Your full name", placeholder: "Alex Taylor", required: true },
@@ -469,7 +469,7 @@ ${v(values, "fullName")}
     slug: "srdp-election",
     title: "SRDP offer: workings, or record a decline",
     summary:
-      "Eligibility is not the same as taking the payment. Ask for the comparison in writing before the 12-month election runs. The choice to take SRDP cannot be undone.",
+      "A letter asking DVA for the workings behind an SRDP offer, or recording a decision not to take it. DVA’s SRDP page (updated 1 July 2026) gives 12 months from the written offer and says that once SRDP is chosen it cannot be changed.",
     to: "The DVA officer named on the SRDP offer, copied to yourself",
     relatedGuides: ["permanent-impairment", "incapacity-offsets"],
     fields: [

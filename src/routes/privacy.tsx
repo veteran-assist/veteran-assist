@@ -3,6 +3,7 @@ import { LegalNotice, SolicitorNote } from "@/components/legal-notice";
 import { pageTitle } from "@/lib/brand";
 import { contactEmail } from "@/lib/contact";
 import { FEEDBACK_RETENTION_MONTHS, HOSTING_RETENTION_MONTHS } from "@/lib/retention";
+import { PAGE_COUNT_RETENTION_MONTHS } from "@/lib/page-count";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
@@ -25,7 +26,7 @@ function PrivacyPage() {
         Veteran privacy is the design constraint, not a slogan. This page says what actually
         happens — including the limits. We will not pretend a browser is a vault.
       </p>
-      <p className="mt-2 text-sm text-muted">Last updated 18 November 2026.</p>
+      <p className="mt-2 text-sm text-muted">Last updated 18 December 2026.</p>
       <LegalNotice title="Do not send us your file." className="mt-6">
         <p>
           Do not type claim numbers, names, dates of birth, addresses, or diagnoses into
@@ -48,6 +49,10 @@ function PrivacyPage() {
           computer until you wipe it. Anyone who can unlock this device and this browser profile
           can read it. Do not use that option on a shared or work computer.
         </p>
+        <p>
+          If you tap Hide on the privacy notice at the top of the page, this browser remembers that
+          until the browser session ends, so the notice stays hidden. Nothing about it is sent to us.
+        </p>
       </section>
 
       <section className="mt-10 space-y-4 type-body text-ink-soft">
@@ -66,26 +71,24 @@ function PrivacyPage() {
             the time. No name, and no claim number. The PayID you pay from stays with your bank.
           </li>
           <li className="border-l-2 border-forest/40 pl-4">
-            <strong>A rate-limit counter.</strong> To stop automated abuse of Feedback and the
-            hosting reference tool, we keep a count against a scrambled one-way code made from your
+            <strong>A rate-limit counter.</strong> To stop automated abuse of Feedback, the
+            hosting reference tool and the site keeper’s inbox sign-in, we keep a count against a scrambled one-way code made from your
             IP address (for a newer IPv6 address, from its network half). The IP address itself is
             not stored. A counter is deleted once it is two days old, the next time anyone uses
-            Feedback or the hosting reference tool.
+            Feedback, the hosting reference tool or the inbox sign-in.
+          </li>
+          <li className="border-l-2 border-forest/40 pl-4">
+            <strong>A count of page loads.</strong> Each time a page of this site is loaded in full,
+            the count for that page on that day goes up by one. Only the page address, the date and
+            the number are stored. Nothing about you, your device, your IP address or where you came
+            from is stored with it, and there is no cookie. To leave out known search-engine robots,
+            the server looks at the browser name sent with the request; that name is not stored.
+            Moving between pages after the first one is not counted.
           </li>
           <li className="border-l-2 border-forest/40 pl-4">
             <strong>Standard server logs.</strong> Our hosting provider, Vercel, records basic
             request details such as IP address, time and page for security and operations, under
             its own policy.
-          </li>
-          <li className="border-l-2 border-forest/40 pl-4">
-            <strong>Anonymous visit counts.</strong> We use Vercel Web Analytics to count how many
-            people use the site and which pages help most: the page, the site that linked you here,
-            your rough location (country, state and city), and the type of device and browser. It
-            sets no cookies, and it does not identify you, follow you to other sites, or record
-            anything you type into a form. Vercel tells visitors apart with a code worked out from
-            the request and discards it after 24 hours, so a visit cannot be linked to you or to
-            another day. The part of the address after a “?” (where the Deadlines tool can put a
-            letter date and the postcode lookup a postcode) is removed before anything is sent.
           </li>
         </ul>
       </section>
@@ -93,16 +96,16 @@ function PrivacyPage() {
       <section className="mt-10 space-y-4 type-body text-ink-soft">
         <h2 className="font-display text-2xl font-semibold text-ink">Who holds it, and where</h2>
         <p>
-          Veteran Assist is published by an Australian veteran who is not named on the site. The
+          The publisher of Veteran Assist is not named on the site. The
           Privacy Act 1988 does not apply to every small operator, so we do not rely on it to
           protect you. We have set the site up to collect as little as possible, to say plainly what
           we keep, to keep it for a limited time, and to delete it when asked.
         </p>
         <p>
-          Feedback notes and hosting references are stored in a database in Sydney, run by Neon on
+          Feedback notes, hosting references and page-load counts are stored in a database in Sydney, run by Neon on
           Amazon Web Services. The site’s own code also runs in Sydney, on Vercel. Neon and Vercel
           are United States companies. Vercel’s network can deliver pages, and process request logs
-          and visit counts, from servers outside Australia, under Vercel’s own policy.
+          from servers outside Australia, under Vercel’s own policy.
         </p>
       </section>
 
@@ -130,9 +133,8 @@ function PrivacyPage() {
           the calculator, Deadlines, the postcode lookup and My file all work without an identity.
         </p>
         <p>
-          The pages load no advertising scripts and nothing from another company’s servers. The one
-          analytics script (anonymous visit counts, described above) is served from this site’s own
-          address, and the fonts are served from this site, not from Google or any other font
+          The pages load no advertising or analytics scripts and nothing from another company’s
+          servers. The fonts are served from this site, not from Google or any other font
           service. Links to dva.gov.au and other
           sites only leave this site when you tap them.
         </p>
@@ -150,7 +152,10 @@ function PrivacyPage() {
           </li>
           <li className="border-l-2 border-forest/40 pl-4">
             Rate-limit counters: deleted once they are two days old, the next time anyone uses
-            Feedback or the hosting reference tool.
+            Feedback, the hosting reference tool or the inbox sign-in.
+          </li>
+          <li className="border-l-2 border-forest/40 pl-4">
+            Page-load counts: deleted automatically after {PAGE_COUNT_RETENTION_MONTHS} months.
           </li>
           <li className="border-l-2 border-forest/40 pl-4">
             Server logs held by Vercel follow Vercel’s own retention.
@@ -191,7 +196,7 @@ function PrivacyPage() {
       <section className="mt-10 space-y-4 type-body text-ink-soft">
         <h2 className="font-display text-2xl font-semibold text-ink">Who is responsible for this site</h2>
         <p>
-          The publisher is not named, by choice, because they have their own live matters with DVA.
+          The publisher is not named, by choice.
           Accountability runs through the{" "}
           <Link to="/feedback/inbox" className="text-forest underline">
             Site keeper inbox
@@ -279,11 +284,11 @@ function PrivacyPage() {
           This is a website. We take reasonable steps to protect what we do store, but no website
           can promise it will never be breached. Your device, your browser, your network, and a
           screen-reader or shared computer are outside our control. Do not type secrets into a
-          machine you do not trust. For live claims, keep the real file in paper or a folder you own, and use an{" "}
+          machine you do not trust. The{" "}
           <a className="text-forest underline" href="https://www.advocateregister.org.au/">
-            ATDP-accredited advocate
+            Advocacy Register
           </a>{" "}
-          if you can.
+          lists ex-service organisations with ATDP-trained advocates.
         </p>
         <p>
           Veteran Assist is not DVA and is not a health service. If you are in crisis:{" "}

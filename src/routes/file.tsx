@@ -376,7 +376,7 @@ function ClaimCard({
                 Count this letter
               </Link>{" "}
               on Deadlines — uses the last substantive date if you have one, otherwise the lodged
-              date. Check the clock type matches the letter in front of you.
+              date. The decision letter states which clock applies.
             </p>
           )}
           <ul className="mt-4 space-y-2 type-body">

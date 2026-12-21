@@ -4,8 +4,11 @@ import { guides } from "../../src/content/guides";
 import { letters } from "../../src/content/letters";
 import { playbooks } from "../../src/content/playbooks";
 
-/** Pages that should not be listed in the sitemap. */
-const EXCLUDED = new Set(["/feedback/inbox"]);
+/**
+ * Pages that should not be listed in the sitemap: the keeper inbox, and /ask, which only
+ * redirects to /guides/asking-an-ai (already listed).
+ */
+const EXCLUDED = new Set(["/feedback/inbox", "/ask"]);
 
 /**
  * Public site paths, read from the generated route tree plus the real guide,

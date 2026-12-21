@@ -25,7 +25,7 @@ import { pageTitle } from "@/lib/brand";
 import { uid } from "@/lib/id";
 
 /** GARP combining rules and Gold Card thresholds. Not the MRCA dollar-rate date. */
-const CALCULATOR_LAST_CHECKED = "19 October 2026";
+const CALCULATOR_LAST_CHECKED = "9 December 2026";
 
 export const Route = createFileRoute("/calculator")({
   component: CalculatorPage,
@@ -82,14 +82,15 @@ function CalculatorPage() {
         Whole-person impairment calculator
       </h1>
       <p className="mt-3 text-lg leading-7 text-ink-soft">
-        Enter impairment points from decision letters. They are combined the GARP Combined Values
-        Chart way — highest first, not added — and the distance to Gold Card is worked as a new
-        independent rating, not as “60 minus current.”
+        Enter impairment points from decision letters. They are combined as GARP M Chapter 18 sets
+        out (Table 18.1, the Combined Values Chart): highest first, not added. The distance to a
+        threshold is worked as a new independent rating, not as “60 minus current.”
       </p>
       <p className="mt-3 rounded-md border border-warn/40 bg-warn-bg px-4 py-3 type-body">
-        Estimate only. Not a DVA decision and not medical or legal advice. Same-system conditions
-        are often rated as one chapter total; two knee scores on this page can overstate the
-        combined figure. Lifestyle ratings (0–7) change the dollar amount of PI, not these points.{" "}
+        Estimate only. Not a DVA decision and not medical or legal advice. This tool combines every
+        row it is given and does not know whether a letter already rated conditions together. In
+        GARP M, lifestyle ratings are used with impairment points to work out the compensation
+        factor; they are not part of the impairment points.{" "}
         <Link to="/terms" className="font-semibold text-forest underline">
           Terms
         </Link>
@@ -97,8 +98,8 @@ function CalculatorPage() {
       </p>
       <LastChecked className="mt-3" date={CALCULATOR_LAST_CHECKED} />
       <p className="mt-2 text-ink-soft type-body">
-        GARP M (F2026L00595) was still in force on 19 October 2026. The 30, 50 and 60 point Gold Card
-        paths were last read in the Act on 17 September 2026. Dollar rates are dated on What changed.
+        The Federal Register of Legislation showed GARP M 2026 (F2026L00595) as in force on 9 December 2026. The 30, 50 and 60 point Gold Card
+        paths were last read in the Acts on 10 December 2026 (MRCA sections 281, 282 and 199; VEA section 85(7A)). Dollar rates are dated on What changed.
       </p>
 
       <section className="mt-8 rounded-md border border-forest/30 bg-info-bg p-5">
@@ -194,8 +195,8 @@ function CalculatorPage() {
           Add another condition
         </Button>
         <p className="text-sm text-muted">
-          If a letter already shows a combined figure, enter that as one row and any new condition
-          as another. Do not re-enter the conditions that sit inside that combined figure.
+          A combined figure shown on a letter already counts the conditions inside it. This tool
+          treats each row as a separate rating.
         </p>
         {dupes.length ? (
           <p className="rounded-md border border-warn/40 bg-warn-bg px-4 py-3 type-body">
@@ -203,7 +204,7 @@ function CalculatorPage() {
             {dupes
               .map((id) => BODY_SYSTEMS.find((s) => s.id === id)?.label ?? id)
               .join(", ")}
-            ). DVA often rates that chapter once. This combined total may be high.
+            ). This tool combines every row and does not know whether a letter rated them together.
           </p>
         ) : null}
       </section>
@@ -240,7 +241,7 @@ function CalculatorPage() {
               checked={flags.servicePension}
               onChange={(e) => patchFlag("servicePension", e.target.checked)}
             />
-            <span>I receive a Service Pension (opens the 30-point Gold Card path if the 30 are MRCA points)</span>
+            <span>I receive a Service Pension (DVA lists 30 MRCA points for a Service Pensioner under 70)</span>
           </label>
           <label className="flex min-h-11 cursor-pointer items-start gap-2 text-base">
             <input
@@ -258,7 +259,7 @@ function CalculatorPage() {
               checked={flags.srdpCandidate}
               onChange={(e) => patchFlag("srdpCandidate", e.target.checked)}
             />
-            <span>I am eligible for, or being assessed for, SRDP (s 282 Gold Card if the other tests are met)</span>
+            <span>I am eligible for SRDP (MRCA s 282 Gold Card path)</span>
           </label>
           <label className="flex min-h-11 cursor-pointer items-start gap-2 text-base">
             <input
@@ -307,16 +308,21 @@ function CalculatorPage() {
 
         {lodgeWhen === "before" ? (
           <p className="mt-4 rounded-md border border-rule bg-paper-2 px-4 py-3 type-body">
-            This combined figure is an estimate under the Approved DRCA Guide. It is not an
-            entitlement and it is not DVA’s assessment. Only DVA’s determination counts.
+            GARP M 2026 (section 8) applies to an MRCA PI claim made on or after 1 July 2026 and
+            does not apply to one made before that date, including where the determination or a
+            review comes after it. This tool applies only the GARP M combining table. It is an
+            estimate, not DVA’s assessment.
           </p>
         ) : (
           <p className="mt-4 rounded-md border border-warn/40 bg-warn-bg px-4 py-3 type-body">
-            <strong className="font-semibold">This number may not be the one that matters.</strong> For
-            claims from 1 July 2026, DVA works from a baseline impairment rating (Chapter 26) and
-            asks whether your impairment has increased by at least five points above it (Chapter 25).{" "}
-            <strong className="font-semibold">The increase is what is compensated, not the total.</strong>{" "}
-            This tool does not know your baseline. A written question can ask DVA what it is. See{" "}
+            <strong className="font-semibold">Old VEA or DRCA accepted conditions.</strong> GARP M
+            Chapter 25 applies where a person has an old VEA and/or old DRCA accepted condition and
+            an MRCA PI claim is made on or after 1 July 2026. The overall rating is compared with a
+            baseline impairment rating worked out under Chapter 26. If the overall rating is less
+            than 5 points above the baseline, the claim is rejected. Otherwise the amount payable
+            is the amount for the overall rating less the amount for the baseline rating, subject
+            to a cap.{" "}
+            This tool does not know a baseline. See{" "}
             <Link to="/transition" hash="baseline" className="font-semibold text-forest underline">
               What changed on 1 July 2026
             </Link>
@@ -332,15 +338,16 @@ function CalculatorPage() {
         <section className="mt-8 rounded-md border border-rule bg-card p-5">
           <h2 className="font-display text-2xl font-semibold">Distance is not subtraction</h2>
           <p className="mt-2 text-ink-soft type-body">
-            Combined shortfall is what the chart still needs. A <em>new</em> condition is combined
-            with what you already have, so it has to be larger than that shortfall. Worsening an
-            existing rating replaces that number, then the set is recombined — often fewer extra
-            points than a brand-new condition.
+            The combined shortfall is the gap between the combined total and the threshold. A{" "}
+            <em>new</em> condition is combined with the existing total, so its own rating has to be
+            larger than that shortfall. A worsening of an existing rating replaces that number and
+            the set is recombined.
           </p>
           {postTransition ? (
             <p className="mt-2 text-ink-soft type-body">
-              After 1 July 2026 the five-point gate above your Chapter 26 baseline can matter more
-              than the distance to 60. This table does not know your baseline.
+              For a person with an old VEA or DRCA accepted condition, GARP M Chapter 25 requires
+              the overall rating to be at least 5 points above the Chapter 26 baseline. This table
+              does not know a baseline.
             </p>
           ) : null}
           <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Impairment table, scrolls sideways">
@@ -375,7 +382,7 @@ function CalculatorPage() {
           </div>
           {numeric.length >= 1 && next && additionalIndependentToReach(combined, next.points) !== next.points - combined ? (
             <p className="mt-3 text-ink-soft type-body">
-              Example of the trap: {combined} combined looking at {next.points} looks like a{" "}
+              Example: {combined} combined against {next.points} is a{" "}
               {next.points - combined}-point gap. A new independent condition would need{" "}
               {additionalIndependentToReach(combined, next.points)} points on the letter.
             </p>
@@ -403,6 +410,11 @@ function CalculatorPage() {
             </li>
           ))}
         </ul>
+        <p className="mt-3 text-ink-soft type-body">
+          DVA’s Veteran Card – All Conditions page (updated 11 September 2026) also lists eligibility
+          for the Additional Disablement Amount and routes that do not turn on impairment points.
+          This tool does not model them.
+        </p>
       </section>
 
       <section className="mt-8">

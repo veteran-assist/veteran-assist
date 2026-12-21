@@ -107,7 +107,7 @@ for i, q in enumerate(questions, 1):
 y -= 5 * mm
 
 after = [
-    "If they promised something, put it in writing: use the follow-up letter at veteranassist.au/letters/follow-up.",
+    "If something was promised, the follow-up letter at veteranassist.au/letters/follow-up can ask DVA to confirm it in writing.",
     "Add the call to My file on veteranassist.au. It stays on your own device.",
     "If nothing happens by the date they gave, see the delays guide at veteranassist.au/guides/delays, or run the Pathfinder: “A claim has gone quiet or is overdue”.",
 ]
@@ -124,12 +124,12 @@ for w in wrapped:
     yy -= 1.2 * mm
 y -= ah + 6 * mm
 
-text(M, y, "A phone promise is not a decision. If it matters, ask for it in writing.", "Helvetica-Bold", 9.5)
+text(M, y, "A phone call is not a decision. A written question can ask DVA to confirm what was said.", "Helvetica-Bold", 9.5)
 y -= 5 * mm
 para(M, y,
      "Keep this sheet with your DVA papers. Do not post a photo of it online. Veteran Assist is independent of DVA and Defence. "
-     "This sheet is a log. It is not advice. DVA phone details from DVA’s Contact us page, updated 5 February 2026. "
-     "Last checked on this site: 1 November 2026.", size=8, color=MUTED)
+     "This sheet is a log. It is not advice. DVA phone details from DVA’s Contact us page, updated 14 December 2026. "
+     "Last checked on this site: 17 December 2026.", size=8, color=MUTED)
 c.showPage()
 
 # ---------------- Page 2: two call logs ----------------

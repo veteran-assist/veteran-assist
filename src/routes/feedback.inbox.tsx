@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { listFeedback, FEEDBACK_KINDS, type FeedbackRow } from "@/lib/feedback-api";
 import { confirmHosting, listHostingMonth, recordHosting, voidHosting, type HostingRow } from "@/lib/hosting-api";
 import { formatAud } from "@/content/hosting";
+import { listPageCounts, type PageCountDay, type PageCountPath } from "@/lib/page-count-api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,6 +27,7 @@ function InboxPage() {
   const [hosting, setHosting] = useState<{ month: string; raised: number; target: number; rows: HostingRow[] } | null>(
     null,
   );
+  const [views, setViews] = useState<{ days: PageCountDay[]; pages: PageCountPath[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [amount, setAmount] = useState("");
@@ -36,9 +38,10 @@ function InboxPage() {
     setPending(true);
     setError(null);
     try {
-      const [fb, host] = await Promise.all([
+      const [fb, host, counts] = await Promise.all([
         listFeedback({ data: { code } }),
         listHostingMonth({ data: { code } }),
+        listPageCounts({ data: { code } }),
       ]);
       if (!fb.ok) {
         setRows(null);
@@ -48,6 +51,7 @@ function InboxPage() {
       }
       setRows(fb.rows);
       if (host.ok) setHosting({ month: host.month, raised: host.raised, target: host.target, rows: host.rows });
+      setViews(counts.ok ? { days: counts.days, pages: counts.pages } : null);
     } catch {
       setError("Could not load the inbox. Please try again.");
     } finally {
@@ -116,6 +120,58 @@ function InboxPage() {
         <p className="mt-3 text-sm text-crisis" role="alert">
           {error}
         </p>
+      ) : null}
+      {views ? (
+        <section className="mt-10 rounded-md border border-rule bg-card p-5">
+          <h2 className="font-display text-2xl font-semibold">Page loads, last 30 days</h2>
+          <p className="mt-2 text-sm leading-6 text-ink-soft">
+            Full page loads on veteranassist.au, counted per page per day (Sydney time). These count
+            loads, not people. Moving between pages after the first load is not counted. Known robots
+            are left out; others may be included. Counts not yet saved when a server instance stops
+            are lost, so the totals are a lower bound.
+          </p>
+          <p className="mt-3 text-lg font-semibold">
+            Total: {views.days.reduce((sum, d) => sum + d.views, 0).toLocaleString("en-AU")}
+          </p>
+          {views.days.length === 0 ? (
+            <p className="mt-2 text-sm text-ink-soft">No counts saved yet.</p>
+          ) : (
+            <div className="mt-4 grid gap-6 sm:grid-cols-2">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left text-ink-soft">
+                    <th className="pb-1 font-medium">Day</th>
+                    <th className="pb-1 text-right font-medium">Loads</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {views.days.map((d) => (
+                    <tr key={d.day} className="border-t border-rule">
+                      <td className="py-1">{d.day}</td>
+                      <td className="py-1 text-right tabular-nums">{d.views.toLocaleString("en-AU")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left text-ink-soft">
+                    <th className="pb-1 font-medium">Page</th>
+                    <th className="pb-1 text-right font-medium">Loads</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {views.pages.map((p) => (
+                    <tr key={p.path} className="border-t border-rule">
+                      <td className="py-1 break-all">{p.path}</td>
+                      <td className="py-1 text-right tabular-nums">{p.views.toLocaleString("en-AU")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       ) : null}
       {hosting ? (
         <section className="mt-10 rounded-md border border-rule bg-card p-5">

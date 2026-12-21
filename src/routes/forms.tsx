@@ -11,7 +11,7 @@ export const Route = createFileRoute("/forms")({
       {
         name: "description",
         content:
-          "Official DVA forms mentioned on this site. PDFs and webforms open on DVA. Most claims are lodged in MyService.",
+          "Official DVA forms mentioned on this site. PDFs and webforms open on DVA.",
       },
     ],
   }),
@@ -26,14 +26,15 @@ function FormsPage() {
       <h1 className="font-display text-4xl font-semibold tracking-tight">Forms</h1>
       <p className="mt-2 text-lg leading-7 text-ink-soft">
         Official DVA forms this site mentions. Each link opens on DVA. This site does not host the
-        forms and does not see what you type into them. For a phone call, print the{" "}
+        forms and does not see what you type into them. The{" "}
         <a href="/call-sheet" className="font-semibold text-forest underline underline-offset-2">
           DVA call sheet
-        </a>
-        : one claim, the questions in order, and a log you fill in by hand.
+        </a>{" "}
+        is a printable log for a phone call: one claim, the questions in order, and lines to fill in
+        by hand.
       </p>
       <p className="mt-3 text-sm leading-6 text-muted">
-        Most claims are lodged in{" "}
+        DVA’s online route is{" "}
         <a
           href="https://www.dva.gov.au/myservice"
           className="font-semibold text-forest underline underline-offset-2"
@@ -42,7 +43,7 @@ function FormsPage() {
         >
           MyService
         </a>
-        , not on paper. Use a form when the guide says one is needed. The Acute Support Package has
+        . The forms below are the paper route, listed where a guide names one. The Acute Support Package has
         no form — it is a phone request to 1800 VETERAN (1800 838 372).
       </p>
 
@@ -123,7 +124,7 @@ function FormsPage() {
             — D1360, or MyService. The Medical Certification – Ability to Work is what the GP or specialist completes. Payments stop if certificates are not supplied when DVA asks.
           </li>
           <li>
-            D0800 is travel costs for treatment, a compensation claim, or an invalidity income support claim. DVA says most people claim in MyService. The paper form is the fallback.
+            D0800 is travel costs for treatment, a compensation claim, or an invalidity income support claim. DVA’s travel page (updated 9 July 2026) says a claim can be made through MyService or on a paper form.
           </li>
           <li>
             D9325 appoints a family member, friend or advocate to enquire, act, act on health matters only, or receive payments. Both of you sign it, whether you hand it in through MyService or by post. D9378 is a separate consent form for couples. The steps are on{" "}

@@ -21,7 +21,7 @@ function AboutPage() {
       <p className="mt-3 text-lg leading-7 font-semibold text-ink">
         Built by a veteran. For veterans. Australia. Not for DVA.
       </p>
-      <p className="mt-2 text-sm text-muted">Last updated 18 November 2026.</p>
+      <p className="mt-2 text-sm text-muted">Last updated 17 December 2026.</p>
       <section className="mt-8 space-y-4 type-body text-ink-soft">
         <h2 className="font-display text-2xl font-semibold text-ink">Who runs this site</h2>
         <p>
@@ -30,7 +30,7 @@ function AboutPage() {
           funding.
         </p>
         <p>
-          The publisher is not named, by choice, because they have their own live matters with DVA.
+          The publisher is not named, by choice.
           Accountability runs through the{" "}
           <Link to="/feedback/inbox" className="text-forest underline">
             Site keeper inbox
@@ -94,12 +94,8 @@ function AboutPage() {
           {DEADLINES_LAST_CHECKED}. Processing times were last checked {processingTimes.lastChecked}{" "}
           (DVA’s figures are as at {processingTimes.asAt}). Office-holders were last checked{" "}
           {peopleUpdated}. Personal claim numbers, medical files, and staff names are not published.
-          Time limits and rates change — read your decision letter. If this site and an official
-          page disagree, the official page wins. Use an{" "}
-          <a className="text-forest underline" href="https://www.advocateregister.org.au/">
-            ATDP-accredited advocate
-          </a>{" "}
-          on a live claim if you can.
+          Time limits and rates change; the decision letter states the time limit. If this site and
+          an official page disagree, the official page wins.
         </p>
         <p>
           Full terms — including that this is general information, that we do not lodge anything
@@ -110,10 +106,8 @@ function AboutPage() {
           page. They are part of using the site.
         </p>
         <p>
-          Where an argument is contested — for example whether{" "}
-          <em>Douglas v Commissioner of Taxation</em> [2020] FCAFC 220 changes incapacity offsets —
-          we say so, and we put DVA’s counter-argument on the same page. Being agreeable at the
-          cost of being correct is a failure.
+          Where a point is contested, we say so and give the other side on the same page. Being
+          agreeable at the cost of being correct is a failure.
         </p>
         <p>
           Privacy: letters, Pathfinder, My file, the WPI calculator, and the postcode lookup stay in

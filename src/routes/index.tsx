@@ -103,12 +103,11 @@ function Home() {
             <a href="tel:1800838372" className="font-semibold text-gold underline underline-offset-2">
               1800 VETERAN (1800 838 372)
             </a>
-            . That is the claims line, not counselling. Open Arms, above, is for a crisis. Ringing
-            DVA?{" "}
+            . That is the claims line, not counselling. Open Arms, above, is for a crisis. The{" "}
             <Link to="/call-sheet" className="font-semibold text-gold underline underline-offset-2">
-              Print the call sheet
+              call sheet
             </Link>{" "}
-            first.
+            prints one claim, the questions in order and a log line.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button asChild size="lg" className="bg-gold text-ink hover:bg-gold-2">
@@ -137,8 +136,8 @@ function Home() {
             </Link>
           </p>
           <p className="mt-3 text-sm leading-6 text-paper/75">
-            On a phone, add this site to your home screen so you can open it without searching. On an
-            iPhone, use the Share menu, then Add to Home Screen.
+            On an iPhone, the Share menu has an Add to Home Screen option, which puts this site on the
+            home screen.
           </p>
         </div>
       </section>
@@ -184,7 +183,7 @@ function Home() {
                   <p className="mt-2 type-body text-paper/90">
                     <Linkify
                       onDark
-                      text="The Acute Support Package (ASP) is not cash in your account and it is not household services. DVA pays providers for things like childcare, tutoring, and help around the home when a new circumstance has knocked the family over. Call 1800 VETERAN (1800 838 372). There is no form."
+                      text="The Acute Support Package (ASP) is not cash in your account and it is not household services. DVA pays providers for things like childcare, tutoring, and help around the home when a new circumstance has knocked the family over. Requests go through 1800 VETERAN (1800 838 372). There is no form."
                     />
                   </p>
                 </div>
@@ -220,9 +219,11 @@ function Home() {
                   <ListChecks className="size-6 text-forest" />
                   <p className="font-display mt-3 text-xl font-semibold">What clock am I on?</p>
                   <p className="mt-2 type-body text-ink-soft">
-                    The Veterans’ Review Board (VRB) is usually 12 months. The Administrative Review
-                    Tribunal (ART) after that is 3 months, not 90 days. A Freedom of Information
-                    (FOI) practical refusal is 14 days — silence withdraws the request.
+                    DVA’s review page gives 12 months to apply to the Veterans’ Review Board (VRB)
+                    for most decisions from 21 April 2025, and 3 months for VEA pension rate and
+                    attendant allowance matters. The Administrative Review Tribunal (ART) after
+                    that is 3 months, not 90 days. A Freedom of Information (FOI) practical refusal
+                    is 14 days — silence withdraws the request.
                   </p>
                   <p className="mt-3 text-sm font-semibold text-forest group-hover:underline">
                     Count the window
@@ -235,8 +236,8 @@ function Home() {
                   <Shield className="size-6 text-forest" />
                   <p className="font-display mt-3 text-xl font-semibold">What changed</p>
                   <p className="mt-2 type-body text-ink-soft">
-                    Five-point gate, Chapter 26 baseline, $287.94 redemption ceiling, and why
-                    Special Rate Disability Pension (SRDP) eligibility is not the same as taking the
+                    Five-point requirement, Chapter 26 baseline, the redemption ceiling, and how
+                    Special Rate Disability Pension (SRDP) eligibility differs from taking the
                     payment.
                   </p>
                   <p className="mt-3 text-sm font-semibold text-forest group-hover:underline">
@@ -301,12 +302,12 @@ function Home() {
                     If you were abused in service
                   </p>
                   <p className="mt-2 type-body text-ink-soft">
-                    Treatment first — mental health care does not need you to prove service caused
-                    the condition. Compensation is a specialised team. Reparation is a different
-                    door.
+                    Mental health treatment does not depend on a compensation claim. DVA has a
+                    dedicated team for abuse-related claims. The Ombudsman and National Redress are
+                    separate.
                   </p>
                   <p className="mt-3 text-sm font-semibold text-forest group-hover:underline">
-                    Pathways, in order
+                    The separate pathways
                   </p>
                 </Link>
               </div>
@@ -322,7 +323,7 @@ function Home() {
                     Your file shows what DVA recorded.
                   </h2>
                   <p className="mt-2 type-body text-ink-soft">
-                    <Linkify text="Personal Information Request is faster for your own file. FOI is the legal right — 14 days to acknowledge, 30 days to decide — with review at DVA then the OAIC. Lodge the FOI webform or PIR webform, or email Information.Access@dva.gov.au with form D8601." />
+                    <Linkify text="Personal Information Request is faster for your own file. FOI is the legal right — 14 days to acknowledge, 30 days to decide — with review at DVA then the OAIC. Both have webforms, and email goes to Information.Access@dva.gov.au with form D8601." />
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
@@ -373,8 +374,8 @@ function Home() {
                   Ministers, shadow, and the Commission
                 </h2>
                 <p className="mt-2 max-w-3xl type-body text-ink-soft">
-                  Use a current name when you write. Roles move — check the official page before you
-                  send. Writing to a minister does not pause a VRB time limit.
+                  Roles move, and the official page lists the current names. Writing to a minister
+                  does not pause a VRB time limit.
                 </p>
                 <p className="mt-3 type-body text-ink">
                   Minister Matt Keogh · Shadow Michael McCormack · Secretary Alison Frame
@@ -406,7 +407,7 @@ function Home() {
                 </div>
                 <div className="rounded-md border border-rule bg-card p-5">
                   <ListChecks className="size-5 text-forest" />
-                  <h3 className="font-display mt-3 text-xl font-semibold">Keep your own file</h3>
+                  <h3 className="font-display mt-3 text-xl font-semibold">My file</h3>
                   <p className="mt-2 type-body text-ink-soft">
                     Track numbers and dates in this browser only — never stored on our servers.{" "}
                     <Link
@@ -428,8 +429,8 @@ function Home() {
                   <MessageSquareText className="size-5 text-forest" />
                   <h3 className="font-display mt-3 text-xl font-semibold">Crisis is separate</h3>
                   <p className="mt-2 type-body text-ink-soft">
-                    <Linkify text="Open Arms 1800 011 046" /> sits on every page for a reason.
-                    Claims can wait an hour. Safety cannot.
+                    <Linkify text="Open Arms 1800 011 046" /> is a free, 24-hour counselling service. It
+                    is shown on every page.
                   </p>
                 </div>
               </div>

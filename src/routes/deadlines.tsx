@@ -32,7 +32,7 @@ export const Route = createFileRoute("/deadlines")({
       {
         name: "description",
         content:
-          "Count the review window on a DVA, VRB, ART, FOI or SRDP letter. Your letter is the source.",
+          "Review windows for a DVA, VRB, ART, FOI or SRDP letter, counted from the letter. The letter is the source.",
       },
     ],
   }),
@@ -112,8 +112,8 @@ function DeadlinesPage() {
               onChange={(e) => setReceived(e.target.value)}
             />
             <p className="mt-1 text-xs text-muted">
-              Defaults to letter date + 3 days. Change it if the envelope or MyService stamp is
-              later. For clocks that run from the notice date, this field is unused.
+              Defaults to letter date + 3 days. A later date on the envelope or MyService stamp can
+              be entered here. For clocks that run from the notice date, this field is unused.
             </p>
           </div>
         </div>

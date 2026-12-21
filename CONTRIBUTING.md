@@ -31,7 +31,7 @@ Australian English. Plain words a veteran who has never lodged a claim can follo
 ## Promises this site keeps
 
 - It costs nothing to run and sends nothing to an AI company. No AI keys, no paid services.
-- No accounts, no tracking cookies. Analytics are anonymous page views with query strings removed. The privacy page must stay accurate.
+- No accounts, no tracking cookies, no analytics scripts. The only usage figure is a daily count of page loads per page, with nothing about the visitor. The privacy page must stay accurate.
 - No secrets in the repo. `DATABASE_URL`, `RATE_LIMIT_SECRET` and `FEEDBACK_REVIEW_CODE` live in Vercel.
 
 ## Before you open the pull request

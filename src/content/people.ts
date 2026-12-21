@@ -5,19 +5,19 @@ export type OfficeHolder = {
   href: string;
 };
 
-export const peopleUpdated = "19 October 2026";
+export const peopleUpdated = "14 December 2026";
 
 export const officeHolders: OfficeHolder[] = [
   {
     role: "Minister for Veterans’ Affairs (and Defence Personnel)",
     name: "The Hon Matt Keogh MP",
     note: "The minister responsible for DVA in the House. Portfolio media and speeches.",
-    href: "https://minister.dva.gov.au/homepage",
+    href: "https://minister.dva.gov.au/",
   },
   {
     role: "Shadow Minister for Veterans’ Affairs",
     name: "The Hon Michael McCormack MP",
-    note: "Opposition spokesperson. Confirm on directory.gov.au — shadow portfolios move.",
+    note: "Opposition spokesperson. Shadow portfolios move; directory.gov.au lists the current ones.",
     href: "https://www.directory.gov.au/commonwealth-parliament/shadow-ministers/shadow-minister-veterans-affairs",
   },
   {
@@ -53,4 +53,4 @@ export const officeHolders: OfficeHolder[] = [
 ];
 
 export const peopleCaveat =
-  "Titles and names change with elections, reshuffles, and appointments. Check the linked official page before you write to anyone. This site is not affiliated with them.";
+  "Titles and names change with elections, reshuffles, and appointments. The linked official page is the current source. This site is not affiliated with them.";

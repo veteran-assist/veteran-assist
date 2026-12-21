@@ -20,12 +20,12 @@ export const Route = createFileRoute("/call-sheet")({
 });
 
 /*
- * Phone details are from DVA's Contact us page (updated 5 February 2026).
+ * Phone details are from DVA's Contact us page (updated 14 December 2026).
  * Keep them in step with src/content/source-watch.ts ("dva-contact").
  * lastChecked is the day this site re-read that page, not DVA's own date.
  */
 const DVA_LINE = "1800 VETERAN (1800 838 372)";
-const CALL_SHEET_LAST_CHECKED = "1 November 2026";
+const CALL_SHEET_LAST_CHECKED = "17 December 2026";
 
 /** Questions written the way you would say them. Order matters: status before "what's missing", reference last. */
 const questions = [
@@ -122,18 +122,17 @@ function CallSheetPage() {
       <div className="print:hidden">
         <h1 className="font-display text-4xl font-semibold tracking-tight">DVA call sheet</h1>
         <p className="mt-2 text-lg leading-7 text-ink-soft">
-          Print this page and fill it in by hand while you are on the phone, or type on the lines
-          below and then print. It is a log, not a script, and it does not change the outcome of the
-          claim.
+          This page prints as a one-claim log for a DVA phone call, filled in by hand or typed on the
+          lines first. It is a log, not a script, and it does not change the outcome of the claim.
         </p>
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-6 text-ink-soft">
-          <li>One claim per call. Write the claim number and the condition before you dial.</li>
+          <li>The sheet covers one claim per call, with lines for the claim number and the condition.</li>
           <li>
-            Ask in the order on the sheet. Status before “what’s missing”. The reference number
-            last.
+            The questions run in the order on the sheet: status, then what is missing, then the
+            reference number.
           </li>
-          <li>Write their name, position number and the call reference before you hang up.</li>
-          <li>A phone promise is not a decision. If it matters, ask for it in writing.</li>
+          <li>The sheet has lines for the officer’s name, position number and the call reference.</li>
+          <li>A phone call is not a decision. A written question can ask DVA to confirm what was said.</li>
           <li>
             Calling for someone else? DVA will not discuss their claim until they appoint you on
             form D9325. See{" "}
@@ -163,7 +162,7 @@ function CallSheetPage() {
           <p className="font-semibold text-ink">Phone, email, or MyService?</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-soft">
             <li>
-              Phone: {DVA_LINE}. DVA’s contact page (updated 5 February 2026) says 8am to 5pm local
+              Phone: {DVA_LINE}. DVA’s contact page (updated 14 December 2026) says 8am to 5pm local
               time, Monday to Friday.
             </li>
             <li>
@@ -171,15 +170,7 @@ function CallSheetPage() {
               down here.
             </li>
             <li>
-              DVA does not publish an email response time. If you write, use the{" "}
-              <Link
-                to="/letters/$slug"
-                params={{ slug: "follow-up" }}
-                className="font-semibold text-forest underline"
-              >
-                follow-up letter
-              </Link>{" "}
-              and diary a date.
+              DVA does not publish an email response time.
             </li>
           </ul>
         </div>
@@ -273,8 +264,8 @@ function CallSheetPage() {
           <h3 className="font-display text-lg font-semibold">After the call</h3>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 print:leading-5">
             <li>
-              If they promised something, put it in writing: use the follow-up letter at
-              veteranassist.au/letters/follow-up.
+              If something was promised, the follow-up letter at
+              veteranassist.au/letters/follow-up can ask DVA to confirm it in writing.
             </li>
             <li>Add the call to My file on veteranassist.au. It stays on your own device.</li>
             <li>
@@ -311,12 +302,12 @@ function CallSheetPage() {
         </section>
 
         <p className="mt-6 text-sm font-semibold print:mt-3">
-          A phone promise is not a decision. If it matters, ask for it in writing.
+          A phone call is not a decision. A written question can ask DVA to confirm what was said.
         </p>
         <p className="mt-1 text-xs text-muted">
           Keep this sheet with your DVA papers. Do not post a photo of it online. Veteran Assist is
           independent of DVA and Defence. This sheet is a log. It is not advice. DVA phone details
-          from DVA’s Contact us page, updated 5 February 2026. Last checked on this site:{" "}
+          from DVA’s Contact us page, updated 14 December 2026. Last checked on this site:{" "}
           {CALL_SHEET_LAST_CHECKED}.
         </p>
 

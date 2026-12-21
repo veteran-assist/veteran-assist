@@ -2,10 +2,10 @@
  * Review and response clocks veterans actually miss.
  * Windows are calendar months or calendar days — 3 months is not 90 days.
  * The decision letter is the source. This table is a guide.
- * Last checked: 19 October 2026 against the pages linked below.
+ * Last checked: 7 December 2026 against the pages linked below.
  */
 
-export const DEADLINES_LAST_CHECKED = "19 October 2026";
+export const DEADLINES_LAST_CHECKED = "7 December 2026";
 
 export type ClockConfidence = "Confirmed" | "Check";
 export type WindowUnit = "days" | "months";
@@ -72,7 +72,7 @@ export const clocks: Clock[] = [
     confidence: "Check",
     sourceLabel: "DVA single review pathway",
     sourceHref: "https://www.dva.gov.au/access-benefits/lodge-an-appeal/single-review-pathway",
-    note: "This 30-day reconsideration path is the older DRCA track. Original DRCA decisions on or after 21 April 2025 generally go to the VRB on the 12-month clock instead. Read the rights paragraph on your letter before you use this row.",
+    note: "This 30-day reconsideration path is for DRCA decisions made before 21 April 2025. DVA’s single review pathway page (updated 3 July 2026) lists DRCA decisions on or after 21 April 2025 at 12 months (previously 30 days), through the VRB. That page says the decision letter explains the method and timeframe.",
   },
   {
     id: "drca-art",
@@ -96,7 +96,7 @@ export const clocks: Clock[] = [
     sourceLabel: "OAIC — apply for an internal review",
     sourceHref:
       "https://www.oaic.gov.au/freedom-of-information/your-freedom-of-information-rights/freedom-of-information-reviews/internal-review",
-    note: "OAIC: ask the agency in writing within 30 days of receiving its decision. The agency must then decide within 30 days of receiving your application. Internal review is not available for a minister’s decision or a deemed decision. Confirm on the FOI decision letter.",
+    note: "OAIC: ask the agency in writing within 30 days of receiving its decision. The agency must then decide within 30 days of receiving your application. Internal review is not available for a minister’s decision or a deemed decision.",
   },
   {
     id: "foi-24ab",
@@ -134,7 +134,7 @@ export const clocks: Clock[] = [
     sourceLabel: "OAIC — Information Commissioner review",
     sourceHref:
       "https://www.oaic.gov.au/freedom-of-information/your-freedom-of-information-rights/freedom-of-information-reviews/information-commissioner-review",
-    note: "OAIC (updated 20 August 2026) publishes 60 days from written notice of a decision to refuse access or to charge, and 30 days if you are objecting to access being given to someone else. It does not publish a shorter limit for an internal review decision, so 60 days is the published limit. Lodge as soon as you can: the letter is the clock. A deemed refusal (no decision in time) can also go to the OAIC.",
+    note: "OAIC (updated 20 August 2026) publishes 60 days from written notice of a decision to refuse access or to charge, and 30 days if you are objecting to access being given to someone else. It does not publish a shorter limit for an internal review decision, so 60 days is the published limit. The letter is the clock. A deemed refusal (no decision in time) can also go to the OAIC.",
   },
   {
     id: "srdp-election",
@@ -167,9 +167,9 @@ export const clocks: Clock[] = [
     windowUnit: "days",
     runsFrom: "receipt",
     confidence: "Confirmed",
-    sourceLabel: "NSW HCCC complaints process (Health Care Complaints Act 1993 s 28(9))",
-    sourceHref: "https://www.hccc.nsw.gov.au/Understanding-Complaints/complaints-process",
-    note: "This is the complainant’s clock, not the provider’s. s 28(9): the Commission must review if you ask within 28 days after you are notified of the assessment decision. HCCC’s complaints-process page (updated 8 October 2025) says the same. The provider is given a separately specified time to respond during the 60-day assessment — that is not this window. Other states use different bodies.",
+    sourceLabel: "NSW HCCC: Request a review (Health Care Complaints Act 1993 s 28(9))",
+    sourceHref: "https://www.hccc.nsw.gov.au/possible-outcomes/request-a-review",
+    note: "This is the complainant’s clock, not the provider’s. s 28(9): the Commission must review if you ask within 28 days after you are notified of the assessment decision. HCCC’s Request a review page says the same. The provider is given a separately specified time to respond during the 60-day assessment — that is not this window. Other states use different bodies.",
   },
 ];
 

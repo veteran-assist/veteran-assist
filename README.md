@@ -24,17 +24,15 @@ production build has it removed.
 
 Do not connect this public repository to Vercel, Neon, or any other host. The live site deploys from a separate private copy. A connection writes the hosting account name into public commit checks. Live site: [https://veteranassist.au](https://veteranassist.au). See "Publishing identity" in [AGENTS.md](AGENTS.md).
 
-Vercel Web Analytics (anonymous page views, no cookies) is loaded in production from
-`src/routes/__root.tsx`; query strings are stripped before sending. It must be enabled in the
-project's Analytics tab. The privacy page describes it.
+The site loads no analytics scripts. Usage is a daily count of full page loads per page, kept in the site's own database (`server/middleware/page-count.ts`) and shown in the keeper inbox. Web Analytics should stay off in the Vercel project's
+Analytics tab.
 
 Already set on Production, and not stored in git: `DATABASE_URL` (Neon, through the
 Vercel–Neon integration), `RATE_LIMIT_SECRET`, `FEEDBACK_REVIEW_CODE`.
 
 The built-in AI question tool (Ask, which called xAI) was removed on 20 October 2026 so the site
 costs nothing to run and sends nothing to an AI company. `/ask` now redirects to the
-"Asking an AI" guide. `XAI_API_KEY` was deleted from Vercel the same day; revoke the key at
-console.x.ai if that has not been done.
+"Asking an AI" guide.
 
 The Neon integration also adds `POSTGRES_*`, `PG*`, `NEON_*` and `VITE_NEON_AUTH_URL`.
 The app reads only `DATABASE_URL`; Neon Auth is not used (login tables were dropped in

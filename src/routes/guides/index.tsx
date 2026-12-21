@@ -16,8 +16,8 @@ function GuidesIndex() {
     <main className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="font-display text-4xl font-semibold tracking-tight">Guides</h1>
       <p className="mt-2 max-w-2xl text-lg leading-7 text-ink-soft">
-        {guides.length} field notes on how DVA claims actually work after 1 July 2026. Read the one
-        that matches today. Official links sit at the bottom of each guide.
+        {guides.length} guides on how DVA claims work after 1 July 2026. Official links sit at the
+        bottom of each guide.
       </p>
       <Link
         to="/transition"

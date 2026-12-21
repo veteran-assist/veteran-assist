@@ -47,10 +47,6 @@ export function Footer() {
           <p className="mt-2 text-sm font-semibold leading-6 text-ink">
             Independent of DVA and Defence.
           </p>
-          <p className="mt-2 text-sm leading-6 text-muted">
-            Built by an Australian veteran who has spent years fighting DVA — for other veterans in
-            the same fight.
-          </p>
           <p className="mt-3 flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-muted uppercase">
             <SouthernCross className="size-10 text-gold" />
             Australia

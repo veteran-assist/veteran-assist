@@ -128,37 +128,37 @@ export const THRESHOLDS: Threshold[] = [
     points: 5,
     id: "special-min",
     label: "5 points — some PI items",
-    note: "Hearing, fingers/toes, taste or smell can pay from 5 points.",
+    note: "GARP M sets a threshold of 5 impairment points for loss of hearing, taste, smell, a finger or a toe. A combined impairment of 10 or more attracts compensation.",
   },
   {
     points: 10,
     id: "pi-min",
-    label: "10 points — PI usually payable",
-    note: "Most permanent impairment compensation needs 10 combined points.",
+    label: "10 points — PI threshold",
+    note: "DVA’s MRCA permanent impairment page: the impairment from accepted conditions must be assessed at 10 impairment points or more.",
   },
   {
     points: 30,
     id: "gold-sp",
     label: "30 points + Service Pension — Gold Card path",
-    note: "VEA s 85(7A): Service Pension plus ≥30 MRCA impairment points. The 30 must be MRCA-assessed, not a raw DRCA percentage.",
+    note: "VEA s 85(7A). DVA’s Veteran Card page lists a Service Pensioner under 70 with an MRCA permanent impairment of at least 30 points.",
   },
   {
     points: 50,
     id: "srdp",
     label: "50 points — SRDP / s 282 Gold Card (other tests too)",
-    note: "SRDP also needs incapacity/work tests. If you are eligible for SRDP (even if you do not elect it), MRCA s 282 is a Gold Card path.",
+    note: "DVA’s SRDP page lists 50 or more impairment points, work of no more than 10 hours a week, and rehabilitation unlikely to improve that. DVA says eligibility alone gives the card (MRCA s 282).",
   },
   {
     points: 60,
     id: "gold",
     label: "60 points — Gold Card (MRCA s 281)",
-    note: "Usual all-conditions Veteran Card path. DRCA/VEA-only veterans generally need a new MRCA condition or a 5-point worsening after 1 July 2026.",
+    note: "DVA lists 60 or more impairment points under the MRCA among the routes to the Veteran Card – All Conditions. For DRCA veterans DVA’s pages add a new MRCA condition or a worsening of at least 5 points.",
   },
   {
     points: 80,
     id: "s80",
     label: "80 points — max PI rate / s 80 extra",
-    note: "Maximum PI compensation rate if you have no VEA/DRCA accepted conditions. Extra s 80 compensation can apply if there is an eligible young person.",
+    note: "GARP M: the maximum weekly amount becomes payable only when the impairment rating reaches 80 points. MRCA s 80 additional compensation applies at 80 points for each dependant who is an eligible young person (CLIK policy 5.12.1).",
   },
 ];
 
@@ -231,7 +231,7 @@ export type GoldPath = {
 export function goldPaths(combined: number, flags: WpiFlags): GoldPath[] {
   const mrcaish = flags.source !== "drca-vea";
   const transition =
-    "DRCA/VEA-only points generally need a new MRCA condition or a 5-point worsening under GARP M after 1 July 2026 before this threshold bites.";
+    "These are marked as DRCA/VEA points. DVA’s Veteran Card pages set the points paths on MRCA impairment points, and its DRCA veterans page adds conditions for DRCA veterans at 60 points.";
 
   return [
     {
@@ -239,14 +239,14 @@ export function goldPaths(combined: number, flags: WpiFlags): GoldPath[] {
       title: "Qualifying service at 70",
       open: flags.qualifyingServiceAge70,
       caveat:
-        "A different statutory path from impairment points. Confirm qualifying service on the DVA Gold Card page.",
+        "Not an impairment-points path. DVA’s Veteran Card page lists qualifying service and being over 70.",
     },
     {
       id: "sp30",
       title: "30 MRCA points + Service Pension (VEA s 85(7A))",
       open: flags.servicePension && combined >= 30 && mrcaish,
       caveat: mrcaish
-        ? "The 30 points have to be a MRCA permanent-impairment figure, not an old DRCA whole-person percentage."
+        ? "DVA’s Veteran Card page lists an MRCA permanent impairment of at least 30 points for a Service Pensioner under 70."
         : transition,
     },
     {
@@ -254,14 +254,14 @@ export function goldPaths(combined: number, flags: WpiFlags): GoldPath[] {
       title: "SRDP-eligible (MRCA s 282) — 50 points plus other tests",
       open: flags.srdpCandidate && combined >= 50,
       caveat:
-        "50 points are necessary, not sufficient. Incapacity and work tests still apply. Eligibility (even without electing SRDP) is the Gold Card trigger.",
+        "DVA’s SRDP page lists 50 or more impairment points together with the work and rehabilitation tests. DVA says eligibility gives the card, whether or not SRDP is chosen.",
     },
     {
       id: "s281",
       title: "60 combined MRCA points (s 281)",
       open: combined >= 60 && mrcaish,
       caveat: mrcaish
-        ? "Usual all-conditions card path. Confirm on your PI decision. Same-system overlap can pull a napkin total down."
+        ? "One MRCA route to the all-conditions card. The total here is this tool’s own combination of the rows entered."
         : transition,
     },
   ];
@@ -271,16 +271,16 @@ export function goldHeadline(combined: number, flags: WpiFlags, next: Threshold 
   const paths = goldPaths(combined, flags);
   const open = paths.filter((p) => p.open);
   if (open.length) {
-    return `A Gold Card path looks open on these figures: ${open.map((p) => p.title).join("; ")}. That is a statutory threshold, not a DVA decision — confirm on your letter.`;
+    return `A Gold Card path looks open on these figures: ${open.map((p) => p.title).join("; ")}. That is a threshold read off the figures entered, not a DVA decision.`;
   }
   if (combined >= 60 && flags.source === "drca-vea") {
-    return "You are at or over 60 combined, but these are marked as DRCA/VEA points. That is not automatically a Gold Card after 1 July 2026 — you generally need a new MRCA condition or a 5-point worsening assessed under GARP M.";
+    return "You are at or over 60 combined, but these are marked as DRCA/VEA points. DVA’s DRCA veterans page says a DRCA veteran needs 60 or more points and either a new condition accepted under the MRCA or a worsening of at least 5 points since the previous assessment. DVA’s Veteran Card pages set out the VEA criteria.";
   }
   if (!next) return "At or over the listed points thresholds. Gold Card still depends on which Act the points sit under.";
   const d = additionalIndependentToReach(combined, next.points);
   const short = next.points - combined;
   if (d == null) {
-    return `${short} combined point${short === 1 ? "" : "s"} short of ${next.label}. A single extra condition may not be enough — check the distance table.`;
+    return `${short} combined point${short === 1 ? "" : "s"} short of ${next.label}. A single extra condition may not reach it; the distance table shows what a new condition would need.`;
   }
   if (d === short) {
     return `${short} combined point${short === 1 ? "" : "s"} short of ${next.label}.`;

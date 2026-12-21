@@ -1,4 +1,4 @@
-/** Sitting senators, 48th Parliament. Last checked 17 September 2026. */
+/** Sitting senators, 48th Parliament. Last checked 2 December 2026. */
 export type Senator = {
   name: string;
   state: string;
@@ -6,7 +6,7 @@ export type Senator = {
 };
 
 export const SENATE_SOURCE =
-  "OpenAustralia /senators, retrieved 17 September 2026. Party labels normalised. Casual vacancies move — confirm on aph.gov.au before you write.";
+  "OpenAustralia /senators, retrieved 17 September 2026, then checked against the APH Senators and Members directory on 2 December 2026. Party labels normalised. Casual vacancies move — confirm on aph.gov.au before you write.";
 
 export const senators: Senator[] = [
   { name: "Penny Allman-Payne", state: "QLD", party: "Greens" },
@@ -16,23 +16,23 @@ export const senators: Senator[] = [
   { name: "Ralph Babet", state: "VIC", party: "United Australia Party" },
   { name: "Sean Bell", state: "NSW", party: "One Nation" },
   { name: "Vanessa Bleyer", state: "TAS", party: "Greens" },
-  { name: "Leah Blyth", state: "SA", party: "Liberal" },
+  { name: "Leah Blyth", state: "SA", party: "One Nation" },
   { name: "Andrew Bragg", state: "NSW", party: "Liberal" },
   { name: "Slade Brockman", state: "WA", party: "Liberal" },
   { name: "Carol Brown", state: "TAS", party: "Labor" },
   { name: "Ross Cadell", state: "NSW", party: "Nationals" },
-  { name: "Matthew Canavan", state: "QLD", party: "Liberal National" },
+  { name: "Matthew Canavan", state: "QLD", party: "Nationals" },
   { name: "Michaelia Cash", state: "WA", party: "Liberal" },
   { name: "Claire Chandler", state: "TAS", party: "Liberal" },
   { name: "Anthony Chisholm", state: "QLD", party: "Labor" },
   { name: "Raff Ciccone", state: "VIC", party: "Labor" },
   { name: "Richard Colbeck", state: "TAS", party: "Liberal" },
   { name: "Jessica Collins", state: "NSW", party: "Liberal" },
+  { name: "Sarah Courtney", state: "TAS", party: "Liberal" },
   { name: "Dorinda Cox", state: "WA", party: "Labor" },
   { name: "Lisa Darmanin", state: "VIC", party: "Labor" },
   { name: "Josh Dolega", state: "TAS", party: "Labor" },
   { name: "Richard Dowling", state: "TAS", party: "Labor" },
-  { name: "Jonathon Duniam", state: "TAS", party: "Liberal" },
   { name: "Don Farrell", state: "SA", party: "Labor" },
   { name: "Mehreen Faruqi", state: "NSW", party: "Greens" },
   { name: "Katy Gallagher", state: "ACT", party: "Labor" },
@@ -51,7 +51,7 @@ export const senators: Senator[] = [
   { name: "Sue Lines", state: "WA", party: "Labor" },
   { name: "Jenny McAllister", state: "NSW", party: "Labor" },
   { name: "Malarndirri McCarthy", state: "NT", party: "Labor" },
-  { name: "Susan McDonald", state: "QLD", party: "Nationals" },
+  { name: "Susan McDonald", state: "QLD", party: "Liberal National" },
   { name: "James McGrath", state: "QLD", party: "Liberal National" },
   { name: "Bridget McKenzie", state: "VIC", party: "Nationals" },
   { name: "Nick McKim", state: "TAS", party: "Greens" },

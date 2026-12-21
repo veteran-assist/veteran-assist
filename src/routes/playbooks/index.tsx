@@ -14,7 +14,7 @@ function PlaybooksIndex() {
     <main className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="font-display text-4xl font-semibold tracking-tight">Playbooks</h1>
       <p className="mt-2 max-w-2xl text-lg leading-7 text-ink-soft">
-        Ordered sequences for the situations veterans actually hit. Do the steps in order.
+        Ordered sequences for the situations veterans actually hit.
       </p>
       <div className="mt-8 grid gap-3">
         {playbooks.map((p) => (

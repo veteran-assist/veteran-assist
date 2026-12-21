@@ -46,6 +46,33 @@ export const sourceWatch: WatchItem[] = [
     usually: "Monthly",
   },
   {
+    id: "incapacity-processing-pdf",
+    kind: "wait",
+    check:
+      "PDF page 7 Incapacity table, as at 30 November 2026: Average total Processing Time 102 (November), 106 (12 months), 108 (2026-27 so far), and 1,965 claims yet to be finalised. The table does not label the unit. The web page text still has no incapacity figure. Delays and incapacity-offsets quote these figures.",
+    files: ["src/content/guides.ts"],
+    href: "https://www.dva.gov.au/sites/default/files/2026-12/claims-processing-data-30-november-2026.pdf",
+    usually: "Monthly",
+  },
+  {
+    id: "incapacity-tax",
+    kind: "law",
+    check:
+      "DVA tax page: MRCA and DRCA incapacity payments taxable except where the earnings replaced are non-taxable (part-time Reserve, warlike tax-exempt salary). SRDP, ADA, PI, the MRCA supplement, and household, attendant, funeral, advice, treatment and vehicle compensation listed as tax exempt.",
+    files: ["src/content/guides.ts"],
+    href: "https://www.dva.gov.au/access-benefits/pensions-and-payments/what-changes-your-payments/when-you-pay-taxes-on-your-payments",
+    usually: "Rarely",
+  },
+  {
+    id: "sequelae-manual",
+    kind: "law",
+    check:
+      "CLIK 2.1.20 definition and a separate determination; 3.4.6 SOPs still considered, and a section 30 limited-liability sequela claim must fail; 3.4.5.2 the 44 sequelae, the delegate tests, and the 1 July 2026 section 27A instrument. The presumptive guide quotes these.",
+    files: ["src/content/guides.ts"],
+    href: "https://clik.dva.gov.au/military-compensation-mrca-manuals-and-resources-library/policy-manual/ch-3-liability/34-investigating-claim/346-propagation-and-sops",
+    usually: "When CLIK is amended",
+  },
+  {
     id: "vrb-art-pathway",
     kind: "deadline",
     check:
@@ -95,7 +122,7 @@ export const sourceWatch: WatchItem[] = [
     check:
       "NSW HCCC: complainant still has 28 days from receipt of the assessment decision to request a review (HCC Act s 28(9)). Do not confuse with the provider’s separately specified response time during the 60-day assessment.",
     files: ["src/content/deadlines.ts"],
-    href: "https://www.hccc.nsw.gov.au/Understanding-Complaints/complaints-process",
+    href: "https://www.hccc.nsw.gov.au/possible-outcomes/request-a-review",
     usually: "If HCCC rewrites the complaints-process page or s 28 is amended",
   },
   {
@@ -129,7 +156,7 @@ export const sourceWatch: WatchItem[] = [
     kind: "people",
     check: "minister.dva.gov.au homepage still the minister’s media home.",
     files: ["src/content/people.ts"],
-    href: "https://minister.dva.gov.au/homepage",
+    href: "https://minister.dva.gov.au/",
     usually: "On a reshuffle",
   },
   {
@@ -193,6 +220,15 @@ export const sourceWatch: WatchItem[] = [
     files: ["src/content/postcode/support.ts", "src/content/resources.ts"],
     href: "https://www.vrb.gov.au/",
     usually: "Rare",
+  },
+  {
+    id: "vrb-how-to-apply",
+    kind: "link",
+    check:
+      "VRB how-to-apply page (no date shown; read 10 December 2026): for decisions on or after 21 April 2025 an application form emailed to reviews@vrb.gov.au is called the easiest and safest way; post and in-person lodging are also listed; a VRB Justice Portal account is set up after an application is received; online lodging is described as being worked on 'later this year' with no year given. Update the Appeals guide if that sentence changes or the form route moves.",
+    files: ["src/content/guides.ts"],
+    href: "https://www.vrb.gov.au/how-apply",
+    usually: "A few times a year",
   },
   {
     id: "art",
@@ -409,7 +445,7 @@ export const sourceWatch: WatchItem[] = [
     id: "allied-health-cap",
     kind: "law",
     check:
-      "Minister’s 17 September 2026 statement still stands, or a later official page reinstates a cap. Do not revive a withdrawn cap from Facebook.",
+      "Minister’s statement (dated Thursday 17 September 2026; read at minister.dva.gov.au on 10 December 2026) still says the proposed $5,000 threshold is off the table and the fee-increase commitment stays, or a later official page reinstates a cap. DVA’s 21 September 2026 item and its 28 May 2026 provider news are linked from the guide; the guide follows the later one. Do not revive a withdrawn cap from Facebook.",
     files: ["src/content/guides.ts"],
     href: "https://minister.dva.gov.au/news-and-media/minister/statement-veteran-allied-health-changes",
     usually: "On a Budget or minister statement",
@@ -481,10 +517,19 @@ export const sourceWatch: WatchItem[] = [
     usually: "On a Commission appointment",
   },
   {
+    id: "allied-health-dva-news",
+    kind: "law",
+    check:
+      "DVA news page 'Proposed allied health threshold will not proceed' (21 September 2026 when last read) still says the $5,000 threshold will not proceed, current arrangements continue and the fee increase remains. The Budget provider-news page (28 May 2026) still described the original proposal on 9 December 2026 and had not been updated.",
+    files: ["src/content/guides.ts", "src/content/glossary.ts"],
+    href: "https://www.dva.gov.au/news/latest-stories/proposed-allied-health-threshold-will-not-proceed",
+    usually: "On a Budget update or a later minister statement",
+  },
+  {
     id: "allied-health-live",
     kind: "law",
     check:
-      "DVA's Budget provider-news page, not the frozen 17 September statement. This is where a reinstated cap or a changed 1 July 2027 fee promise would be written. Do not revive a cap from Facebook. Leave the 17 September event date unless this page, or a newer minister statement, replaces it.",
+      "DVA's Budget provider-news page (28 May 2026), not the frozen 17 September statement. It still described the $5,000 limit on 9 December 2026; a reinstated cap or a changed 1 July 2027 fee date would be written there or on the DVA news page. Do not revive a cap from Facebook. Leave the 17 September event date unless a newer official page replaces it.",
     files: ["src/content/guides.ts", "src/content/resources.ts"],
     href: "https://www.dva.gov.au/providers/provider-news/2026-27-federal-budget-new-measures-for-health-providers",
     usually: "On a Budget update or a later minister statement",
@@ -493,8 +538,8 @@ export const sourceWatch: WatchItem[] = [
     id: "abuse-support-page",
     kind: "link",
     check:
-      "DVA abuse-support page still sends veterans to the specialised team and does not require a full incident narrative on a general claim.",
-    files: ["src/content/guides.ts"],
+      "DVA abuse-support page (updated 27 November 2026) still says a dedicated team manages all new abuse-related claims, a social worker can be the single point of contact, a credible statutory declaration is accepted as sufficient evidence in the absence of contradictory information, and the Defence Abuse Response Taskforce and Defence Force Ombudsman reparation schemes are closed.",
+    files: ["src/content/guides.ts", "src/content/pathfinder.ts", "src/routes/index.tsx", "src/content/resources.ts"],
     href: "https://www.dva.gov.au/what-we-help-with/health-support/injury-or-health-treatments/support-if-you-were-abused",
     usually: "If DVA rewrites the abuse-support page",
   },
@@ -502,10 +547,37 @@ export const sourceWatch: WatchItem[] = [
     id: "nlhc",
     kind: "link",
     check:
-      "NLHC page still says mental-health treatment does not require proving service caused the condition, and still gives 1800 VETERAN or NLHC@dva.gov.au.",
-    files: ["src/content/guides.ts"],
+      "NLHC page (updated 20 August 2026) still says mental-health treatment does not require proving service caused the condition, still needs a Veteran Card – Specific Conditions covering mental health (All Conditions holders are already eligible), and still gives 1800 VETERAN or NLHC@dva.gov.au.",
+    files: ["src/content/guides.ts", "src/content/glossary.ts"],
     href: "https://www.dva.gov.au/what-we-help-with/your-mental-wellbeing/non-liability-health-care-mental-health-for-veterans",
     usually: "If DVA rewrites non-liability health care",
+  },
+  {
+    id: "abuse-independent-review",
+    kind: "link",
+    check:
+      "DVA independent review page (updated 25 November 2026) still says the review covers abuse claims made between 2015 and 2024, examines processes and does not reconsider individual decisions or delay existing claims. Check whether findings have been published (DVA expected them in the first half of 2027).",
+    files: ["src/content/guides.ts"],
+    href: "https://www.dva.gov.au/what-we-help-with/health-support/injury-or-health-treatments/support-if-you-were-abused/independent-review-of-processes-for-physical-and-sexual-abuse-claims-made-between-2015-and-2024",
+    usually: "When the review reports, or DVA updates the page",
+  },
+  {
+    id: "abuse-claims-policy",
+    kind: "link",
+    check:
+      "DVA claims policy page still says a credible statutory declaration is accepted in the absence of contradictory evidence, is not the only means of establishing abuse, and that a streamlining policy treats a Defence Abuse Response Taskforce, Defence Force Ombudsman or National Redress Scheme payment as evidence of a service-related stressor.",
+    files: ["src/content/guides.ts"],
+    href: "https://clik.dva.gov.au/military-compensation-mrca-manuals-and-resources-library/policy-manual/ch-3-liability/34-investigating-claim/347-claims-related-sexual-and-physical-abuse",
+    usually: "If the Commissions change the abuse claims policy",
+  },
+  {
+    id: "dfo-abuse-complaints",
+    kind: "link",
+    check:
+      "Commonwealth Ombudsman page still describes the Defence Force Ombudsman complaint-of-abuse avenue (historical and current complaints, no need to go through Defence or DVA first) and its listed outcomes, and still mentions no reparation payment. Check it still points to the National Redress Scheme for sexual abuse before 1 July 2018 under age 18.",
+    files: ["src/content/guides.ts", "src/content/pathfinder.ts", "src/content/resources.ts"],
+    href: "https://www.ombudsman.gov.au/complaints/defence-force-complaints/reporting-abuse",
+    usually: "If the Ombudsman changes the Defence abuse complaints function",
   },
   {
     id: "attendant-care-cap",
@@ -529,10 +601,37 @@ export const sourceWatch: WatchItem[] = [
     id: "incapacity-how-to-claim",
     kind: "form",
     check:
-      "Stop-work steps in the incapacity guide: MRCA-only for new incapacity claims from 1 July 2026, MyService path (Apply now > Incapacity payments), form D1360, what the medical certificate must show, documents list, one active claim at a time, interim incapacity payments. DVA still publishes no processing time for incapacity claims (check the processing-times page too).",
+      "Stop-work steps in the incapacity guide: MRCA-only for new incapacity claims from 1 July 2026, MyService path (Apply now > Incapacity payments), form D1360, what the medical certificate must show, documents list, one active claim at a time. Incapacity processing time is not in the processing-times page text. It is in the linked data file. As at 30 November 2026 the Incapacity table lists Average total Processing Time 102 (November), 106 (12 months) and 108 (2026-27 so far), and 1,965 claims yet to be finalised. The table does not label the unit.",
     files: ["src/content/guides.ts", "src/content/glossary.ts"],
     href: "https://www.dva.gov.au/access-benefits/pensions-and-payments/support-when-you-cannot-work/what-are-incapacity-payments-and-how-to-get-them",
     usually: "A few times a year",
+  },
+  {
+    id: "incapacity-calculation",
+    kind: "law",
+    check:
+      "DVA 'How we calculate incapacity payments' page (updated 1 July 2026 when last read): 100% of the difference for 45 weeks then 75% to 100%; dollar-for-dollar offset of the Commonwealth-funded part of superannuation; CSC Retrospective Invalidity effect; from 1 July 2026 no DCP offset at the general rate, and an above-general-rate offset limited to the underlying general rate; normal earnings rules for Permanent Forces and Reserve.",
+    files: ["src/content/guides.ts"],
+    href: "https://www.dva.gov.au/access-benefits/pensions-and-payments/support-when-you-cannot-work/what-are-incapacity-payments-and-how-to-get-them/how-we-calculate-incapacity-payments",
+    usually: "A few times a year",
+  },
+  {
+    id: "douglas-vetaffairs",
+    kind: "link",
+    check:
+      "VetAffairs article of 13 December 2024 still describes Douglas as a tax ruling (DFRDB and MSB invalidity pensions from 20 September 2007 taxed as lump sums), the June 2023 laws and the May 2024 income-support law the incapacity guide quotes.",
+    files: ["src/content/guides.ts", "src/content/glossary.ts"],
+    href: "https://www.dva.gov.au/newsroom/vetaffairs/vetaffairs-vol-40-no3-december-2024/laws-protect-veterans-payments-following-douglas-decision",
+    usually: "Rarely",
+  },
+  {
+    id: "incapacity-redemption-clik",
+    kind: "law",
+    check:
+      "CLIK Incapacity Policy Manual 11.5 (no date shown when read 9 December 2026): redemption only after 45 weeks, only with written consent, MRCA s 138(1)(d), and the formula inputs the incapacity guide describes.",
+    files: ["src/content/guides.ts"],
+    href: "https://clik.dva.gov.au/military-compensation-mrca-manuals-and-resources-library/incapacity-policy-manual/11-reduction-suspension-and-cessation-incapacity-payments/115-conversion-small-amounts-compensation-lump-sum-paymentredemptions",
+    usually: "Rarely",
   },
   {
     id: "veteran-payment",
@@ -558,7 +657,7 @@ export const sourceWatch: WatchItem[] = [
     check:
       "NSW registration concession eligibility for DVA clients: Gold Card endorsed TPI / EDA / War Widow; DCP 70%+; Intermediate or EDA pension; ADA; 50+ MRCA impairment points; one vehicle; NSW resident. Transfer fee and stamp duty waived only for DCP 70%+, Intermediate/TPI/EDA pension, ADA, 50+ MRCA points (not war widows). Phone 13 22 13.",
     files: ["src/content/guides.ts"],
-    href: "https://www.nsw.gov.au/driving-boating-and-transport/vehicle-registration/renewing-vehicle-registration/pensioner-concessions-and-renewals",
+    href: "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/vehicle-registration/renewing-vehicle-registration/pensioner-concessions-and-renewals",
     usually: "Yearly",
   },
   {
@@ -628,7 +727,7 @@ export const sourceWatch: WatchItem[] = [
     id: "representative",
     kind: "law",
     check:
-      "What is a representative (updated 16 January 2024): four levels (enquire, act, act – health, receive payment); more than one may enquire, only one may act or receive payments; both sign D9325; representative should be over 18, may need proof of identity; act duties (best interests, changes within 14 days, answer notices or overpayment); evidence when the client cannot manage their affairs (EPOA, guardianship or administration order, medical letter). MyService representation how-to (updated 4 December 2025): signed D9325 must be uploaded; Represent me / I represent; Select client. D9325 PDF: post to GPO Box 9998 Brisbane QLD 4001 or a VAN office; receive-payments account warning. D9378 form page. What to consider if you're looking for help (updated 27 August 2024): fees do not guarantee results or faster processing.",
+      "What is a representative (updated 16 November 2026): four levels (enquire, act, act – health, receive payment); more than one may enquire, only one may act or receive payments; both sign D9325; representative should be over 18, may need proof of identity; act duties (best interests, changes within 14 days, answer notices or overpayment); evidence when the client cannot manage their affairs (EPOA, guardianship or administration order, medical letter). MyService representation how-to (updated 4 December 2025): signed D9325 must be uploaded; Represent me / I represent; Select client. D9325 PDF: post to GPO Box 9998 Brisbane QLD 4001 or a VAN office; receive-payments account warning. D9378 form page. What to consider if you're looking for help (updated 27 August 2024): fees do not guarantee results or faster processing.",
     files: [
       "src/content/guides.ts",
       "src/content/pathfinder.ts",
@@ -642,7 +741,7 @@ export const sourceWatch: WatchItem[] = [
     id: "dva-contact",
     kind: "link",
     check:
-      "DVA Contact us page (updated 5 February 2026): 1800 VETERAN (1800 838 372), 8am to 5pm local time Monday to Friday; international +61 2 6289 1133; TIS 131 450; National Relay Service then 1800 838 372. Used on the call sheet, Contacts and the home page.",
+      "DVA Contact us page (updated 14 December 2026): 1800 VETERAN (1800 838 372), 8am to 5pm local time Monday to Friday; international +61 2 6289 1133; TIS 131 450; National Relay Service then 1800 838 372. Used on the call sheet, Contacts and the home page.",
     files: [
       "src/routes/call-sheet.tsx",
       "scripts/make-call-sheet-pdf.py",
@@ -662,6 +761,33 @@ export const sourceWatch: WatchItem[] = [
     usually: "Rarely",
   },
   {
+    id: "ombudsman-how-to-complain",
+    kind: "link",
+    check:
+      "Ombudsman 'How to make a complaint' page (no date shown; read 10 December 2026): complain to the agency first and wait; the Ombudsman will not, and in some cases cannot, accept a complaint otherwise; online form or 1300 362 072; permission form for someone else; it does not investigate every complaint.",
+    files: ["src/content/guides.ts"],
+    href: "https://www.ombudsman.gov.au/complaints/how-to-make-a-complaint",
+    usually: "Rarely",
+  },
+  {
+    id: "ombudsman-using-ai",
+    kind: "link",
+    check:
+      "Ombudsman 'Using AI to make a complaint' page (no date shown; read 10 December 2026): would rather hear from the person; what happened, when, who, impact, steps taken, outcome sought; simple and plain; no legal references needed; recommends no personal or confidential information in an AI tool.",
+    files: ["src/content/guides.ts"],
+    href: "https://www.ombudsman.gov.au/complaints/how-to-make-a-complaint/using-ai-to-make-a-complaint",
+    usually: "Rarely",
+  },
+  {
+    id: "ombudsman-our-role",
+    kind: "link",
+    check:
+      "Ombudsman 'Our role' page (no date shown; read 10 December 2026): considers the way decisions are made by agencies and makes recommendations on how a decision or process could be improved.",
+    files: ["src/content/guides.ts"],
+    href: "https://www.ombudsman.gov.au/about/our-role",
+    usually: "Rarely",
+  },
+  {
     id: "ombudsman-home",
     kind: "link",
     check:
@@ -671,13 +797,85 @@ export const sourceWatch: WatchItem[] = [
     usually: "Rarely",
   },
   {
+    id: "clik-interim-pi",
+    kind: "link",
+    check:
+      "CLIK interim PI (read 18 December 2026; no page date shown): s 75 interim payment where permanent but not stable; stable means unlikely to improve to any major degree.",
+    files: ["src/content/guides.ts"],
+    href: "https://clik.dva.gov.au/book/export/html/19392",
+    usually: "Rarely",
+  },
+  {
+    id: "clik-interim-pi-mental-health",
+    kind: "link",
+    check:
+      "CLIK interim PI eligibility (read 18 December 2026): first MRCA PI, five named conditions, engaged with treatment, 10 or more points under GARP M ch 4: interim offered at a minimum of 10 points; final rating stays if lower; not recovered.",
+    files: ["src/content/guides.ts"],
+    href: "https://clik.dva.gov.au/book/export/html/19379",
+    usually: "Rarely",
+  },
+  {
+    id: "clik-interim-pi-recalculation",
+    kind: "link",
+    check:
+      "CLIK recalculation (read 18 December 2026): recalculated at the weekly rate on the date of the final assessment; any increase paid, no minimum threshold.",
+    files: ["src/content/guides.ts"],
+    href: "https://clik.dva.gov.au/book/export/html/19374",
+    usually: "Rarely",
+  },
+  {
+    id: "dva-sop-page",
+    kind: "link",
+    check:
+      "DVA 'Statements of principles' page (updated 23 September 2026 when last read): SoPs determined by the RMA; at least one SoP factor must be related to service; SoPs did not apply to DRCA claims; they do not apply where the RMA has not determined a SoP, and not to presumptive liability or Medical Event On Duty claims.",
+    files: ["src/content/guides.ts"],
+    href: "https://www.dva.gov.au/access-benefits/claims-and-compensation-for-illness-or-injury/laws-that-cover-claims/statements-of-principles",
+    usually: "Rarely",
+  },
+  {
+    id: "dva-making-a-claim",
+    kind: "link",
+    check:
+      "DVA 'Making a claim for a service-related condition' page (updated 21 October 2026 when last read): MyService quickest, paper form alternative, advocates, 1800 VETERAN help with the form, a confirmed diagnosis from a GP or specialist for each condition, 'do not arrange or pay for additional medical assessments' wording, and new claims assessed under the MRCA from 1 July 2026.",
+    files: ["src/content/guides.ts"],
+    href: "https://www.dva.gov.au/access-benefits/claims-and-compensation-for-illness-or-injury/making-a-claim-for-a-service-related-condition",
+    usually: "A few times a year",
+  },
+  {
+    id: "dva-mrca-pi-payments",
+    kind: "link",
+    check:
+      "DVA 'Permanent impairment payments under the MRCA' page (updated 1 July 2026 when last read): PI entitlement is normally considered during the needs assessments after liability is accepted, or at other times as circumstances change; the 10-point minimum.",
+    files: ["src/content/guides.ts", "src/lib/wpi.ts"],
+    href: "https://www.dva.gov.au/access-benefits/claims-and-compensation-for-illness-or-injury/claims-if-you-were-injured/permanent-impairment-payments-under-the-mrca",
+    usually: "A few times a year",
+  },
+  {
+    id: "cdda-dva-claims",
+    kind: "link",
+    check:
+      "DVA Claims against the department page (updated 5 June 2024 when last read) still gives cdda@dva.gov.au, the GPO Box 9998 address, the two-business-day acknowledgement, 'not consider until the original issue is resolved', and the Ombudsman line the cdda guide, playbook and letter quote.",
+    files: ["src/content/guides.ts", "src/content/playbooks.ts", "src/content/letters.ts"],
+    href: "https://www.dva.gov.au/access-benefits/compensation-claims/when-and-how-take-legal-action-compensation/claims-against-department",
+    usually: "Rarely",
+  },
+  {
     id: "cdda-scheme",
     kind: "law",
     check:
       "Finance CDDA scheme page and RMG 409 still describe the scheme the cdda guide explains (who can claim, how, and the discretionary nature).",
     files: ["src/content/guides.ts"],
-    href: "https://www.finance.gov.au/individuals/act-grace-payments-waiver-debts-commonwealth-compensation-detriment-caused-defective-administration-cdda/scheme-compensation-detriment-caused-defective-administration-cdda-scheme",
+    href: "https://www.finance.gov.au/budget-and-financial-reporting/managing-public-money/discretionary-payments/scheme-compensation-detriment-caused-defective-administration",
     usually: "Rarely",
+  },
+  {
+    id: "gold-card-statute",
+    kind: "law",
+    check:
+      "MRCA ss 281, 282 and 199, and VEA s 85(7A), still read as the calculator describes. Read on 10 December 2026: MRCA compilation 77 (29 September 2026) and VEA compilation 202 (27 November 2026). VEA volume 2 holds s 85; the epub files are split by volume. MRCA s 282A (Additional Disablement Amount) is also a treatment route; the calculator does not model it.",
+    files: ["src/lib/wpi.ts", "src/routes/calculator.tsx"],
+    href: "https://www.legislation.gov.au/C2004A01285/latest/text",
+    usually: "When either Act is amended",
   },
   {
     id: "dda-1992",
@@ -701,7 +899,7 @@ export const sourceWatch: WatchItem[] = [
     id: "pi-after-liability",
     kind: "wait",
     check:
-      "MRCA PI still 146 days to allocate, 171 days to process (47 external, 123 with DVA), outstanding age 185 days; DRCA PI on-hand age 269 days. As-at date on the conditions page. Do not revive an older snapshot table.",
+      "MRCA PI still 148 days to allocate, 171 days in total for claims received and determined (47 external, 124 with DVA), outstanding age 202 days; DRCA PI on-hand age 296 days (as at 30 November 2026). As-at date on the conditions page. Do not revive an older snapshot table.",
     files: ["src/content/guides.ts"],
     href: "https://www.dva.gov.au/access-benefits/claims-and-compensation-for-illness-or-injury/conditions-and-claims-processing-times",
     usually: "Monthly",
@@ -737,7 +935,7 @@ export const sourceWatch: WatchItem[] = [
     id: "prior-approval",
     kind: "link",
     check:
-      "Approvals page still says each time, endeavour to respond within 28 days, health.approval@dva.gov.au, and still names D1328, D0986, D9398 and D9292.",
+      "Approvals page (updated 20 November 2026 when last read, 10 December 2026) still names health.approval@dva.gov.au and D1328, D0986, D9398 and D9292. It no longer says DVA will endeavour to respond within 28 days; its only 28-day figure is a lead time for some requests ('at least 28 days before the proposed treatment'). The site does not quote a DVA response time.",
     files: ["src/content/guides.ts", "src/content/forms.ts"],
     href: "https://www.dva.gov.au/providers/fees-claims/approvals-for-providers",
     usually: "A few times a year",
@@ -840,7 +1038,7 @@ export const sourceWatch: WatchItem[] = [
     id: "travel-processing",
     kind: "wait",
     check:
-      "Funded-services page: MyService travel claims generally 14 days, mail or email generally 30 days. Do not invent a meaning for a MyService status word. Also the MEPI table (14-day commitment for webform claims with full documents; September 2026 webform average 12 days, all-claims median 52 and average 75) and the prior-approval table (September 2026 median 12 days, average 58).",
+      "Funded-services page: MyService travel claims generally 14 days, mail or email generally 30 days. Do not invent a meaning for a MyService status word. Also the MEPI table (14-day commitment for webform claims with full documents; November 2026 webform average 13 days, all-claims median 44 and average 88) and the prior-approval table (November 2026 median 50 days, average 69; DVA notes the data includes Mental Health Care Plans). Use the month column, not FY or FYTD. Travel table: November 2026 median 3 days, average 14.",
     files: ["src/content/guides.ts"],
     href: "https://www.dva.gov.au/about-us/what-we-do/overview-of-dva-benefits-and-services/processing-times-for-access-to-dva-funded-services",
     usually: "Monthly",

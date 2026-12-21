@@ -23,7 +23,7 @@ export type StateSupport = {
   rsl: OfficialLink;
 };
 
-export const POSTCODE_LAST_CHECKED = "17 September 2026";
+export const POSTCODE_LAST_CHECKED = "2 December 2026";
 
 export const AEC_FIND = "https://electorate.aec.gov.au/";
 export const APH_MEMBERS = "https://www.aph.gov.au/Senators_and_Members";
@@ -286,7 +286,7 @@ export const stateSupport: Record<StateCode, StateSupport> = {
       href: "https://parliament.nt.gov.au/members/ministry",
       note: "We will not invent a name.",
     },
-    rsl: { label: "RSL (national — confirm the NT branch)", href: "https://www.rsl.org.au/" },
+    rsl: { label: "RSL (national — confirm the NT branch)", href: "https://www.rslaustralia.org/" },
   },
   ACT: {
     code: "ACT",
