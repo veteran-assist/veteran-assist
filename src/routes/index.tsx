@@ -393,10 +393,10 @@ function Home() {
               <div className="grid gap-6 md:grid-cols-3">
                 <div className="rounded-md border border-rule bg-card p-5">
                   <Shield className="size-5 text-forest" />
-                  <h3 className="font-display mt-3 text-xl font-semibold">Veteran-built</h3>
+                  <h3 className="font-display mt-3 text-xl font-semibold">Independent</h3>
                   <p className="mt-2 type-body text-ink-soft">
-                    Not DVA. Not Defence. Written from a long fight with the department, checked
-                    against official sources, with the counter-arguments included.{" "}
+                    Not DVA. Not Defence. Checked against official sources, with the other side given
+                    where a point is contested.{" "}
                     <Link
                       to="/about"
                       className="font-semibold text-forest underline underline-offset-2"

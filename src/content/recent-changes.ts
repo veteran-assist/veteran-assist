@@ -10,6 +10,16 @@ export const HOME_RECENT_LIMIT = 5;
 /** Newest first. One line each. Dates are when the change shipped. */
 export const recentChanges: RecentChange[] = [
   {
+    date: "21 December 2026",
+    text: "The front page, About, Feedback and search no longer describe who runs the site. About now says how pages are written: from official sources, each guide listing the sources it relies on and the date they were last read.",
+    href: "/about",
+  },
+  {
+    date: "21 December 2026",
+    text: "Appeals, Asking an AI and the incapacity guide now say that DVA’s single review pathway page puts the VRB first for most decisions made from 21 April 2025, instead of an unattributed “most”. The household services and attendant care rates now show the window they apply to.",
+    href: "/guides/appeals-vrb-art",
+  },
+  {
     date: "18 December 2026",
     text: "The site now keeps a daily count of page loads for each page. Only the page, the date and the number are stored, nothing about the visitor. The privacy page says so.",
     href: "/privacy",

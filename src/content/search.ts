@@ -1433,7 +1433,7 @@ const PAGES: Omit<Section, "kind">[] = [
     exact: ["about", "about us", "about this site", "who made this"],
     title: "About Veteran Assist",
     heading: "about who made this why this exists independent not DVA",
-    text: "Built by an Australian veteran for veterans. Independent of DVA and Defence. Not a lawyer, not an ATDP practice, not legal, financial or clinical advice.",
+    text: "An independent map of DVA’s published processes. Independent of DVA and Defence. Not a lawyer, not an ATDP practice, not legal, financial or clinical advice.",
   },
   {
     href: "/changes",

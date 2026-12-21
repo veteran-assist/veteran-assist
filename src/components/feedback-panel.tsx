@@ -79,7 +79,7 @@ export function FeedbackPanel({ compact = false }: { compact?: boolean }) {
         {compact ? "Is this page right?" : "Help keep this field guide honest"}
       </p>
       <p className="mt-1 text-sm leading-6 text-ink-soft">
-        Built by a veteran, for veterans. If something is wrong, missing, or useful, say so. Do not
+        If something is wrong, missing, or useful, say so. Do not
         include claim numbers, names, or medical detail.{" "}
         <Link to="/privacy" className="font-semibold text-forest underline underline-offset-2">
           Privacy

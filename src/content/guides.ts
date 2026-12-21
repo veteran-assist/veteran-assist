@@ -679,7 +679,7 @@ export const guides: Guide[] = [
       },
       {
         type: "p",
-        text: "Points are the most common way, but not the only one. DVA’s [Veteran Card – All Conditions page](https://www.dva.gov.au/access-benefits/veteran-card/veteran-card-all-conditions) (updated 11 September 2026) also lists these:",
+        text: "Points are one way, but not the only one. DVA’s [Veteran Card – All Conditions page](https://www.dva.gov.au/access-benefits/veteran-card/veteran-card-all-conditions) (updated 11 September 2026) also lists these:",
       },
       {
         type: "ul",
@@ -1085,7 +1085,7 @@ export const guides: Guide[] = [
         type: "ol",
         items: [
           "The rights paragraph on the decision letter is the clock. It is not the same on every letter.",
-          "Veterans’ Review Board (VRB). For most compensation decisions this is the first review outside DVA. The VRB describes its processes as informal and cost-free, and says lawyers cannot appear at its hearings.",
+          "Veterans’ Review Board (VRB). DVA’s single review pathway page (updated 3 July 2026) lists it as the first review outside DVA for most decisions made from 21 April 2025. The VRB describes its processes as informal and cost-free, and says lawyers cannot appear at its hearings.",
           "Administrative Review Tribunal (ART). After a VRB decision. DVA says VEA income support and qualifying service decisions go directly to the ART. It commenced on 14 October 2024 and replaced the AAT. DVA says 3 months from a VRB decision. That is three calendar months, not 90 days. If the date on the notice and the date you received it differ, the Deadlines tool shows both expiry dates.",
           "An appeal needs a decision, and a delay is not one. CDDA and an Ombudsman complaint are not VRB matters. Those are different pages on this site.",
         ],
@@ -1097,7 +1097,7 @@ export const guides: Guide[] = [
       },
       {
         type: "p",
-        text: "The VRB is the first external review for decisions on most compensation claims. Its website says it takes a fresh look at decisions, informally and at no cost, and that lawyers cannot appear at hearings (they can help with written submissions). For a decision made on or after 21 April 2025, the VRB’s how-to-apply page (no date shown) says the application form emailed to reviews@vrb.gov.au is the easiest and safest way; post and in-person lodging at a registry are also listed. A VRB Justice Portal account is set up after the VRB has received an application, and the page describes online lodging through it as being worked on. The VRB says it has no power to extend its time limit.",
+        text: "DVA’s single review pathway page (updated 3 July 2026) lists the VRB as the first external review for most decisions made from 21 April 2025 on liability, compensation and incapacity claims. Its website says it takes a fresh look at decisions, informally and at no cost, and that lawyers cannot appear at hearings (they can help with written submissions). For a decision made on or after 21 April 2025, the VRB’s how-to-apply page (no date shown) says the application form emailed to reviews@vrb.gov.au is the easiest and safest way; post and in-person lodging at a registry are also listed. A VRB Justice Portal account is set up after the VRB has received an application, and the page describes online lodging through it as being worked on. The VRB says it has no power to extend its time limit.",
       },
       {
         type: "ul",
@@ -1113,7 +1113,7 @@ export const guides: Guide[] = [
       },
       {
         type: "p",
-        text: "The ART commenced on 14 October 2024 and replaced the AAT. For most veterans’ matters the VRB comes first. The ART describes its processes as informal, and its veterans’ page says there is no fee for a review of a VEA, DRCA or MRCA decision. DVA’s wording (updated 3 July 2026): “For ART appeals, you have 3 months from a VRB decision.” That is three calendar months, not 90 days. DVA’s ART page (1 July 2026) says applications may be accepted up to 12 months after the decision at the ART’s discretion, and that late acceptance may affect backdating. Applications are made online on the ART site, or by phone, email, letter or at a Tribunal office.",
+        text: "The ART commenced on 14 October 2024 and replaced the AAT. Under DVA’s single review pathway, most decisions made from 21 April 2025 go to the VRB first; VEA income support and qualifying service decisions go straight to the ART. The ART describes its processes as informal, and its veterans’ page says there is no fee for a review of a VEA, DRCA or MRCA decision. DVA’s wording (updated 3 July 2026): “For ART appeals, you have 3 months from a VRB decision.” That is three calendar months, not 90 days. DVA’s ART page (1 July 2026) says applications may be accepted up to 12 months after the decision at the ART’s discretion, and that late acceptance may affect backdating. Applications are made online on the ART site, or by phone, email, letter or at a Tribunal office.",
       },
       {
         type: "h3",
@@ -1624,8 +1624,8 @@ export const guides: Guide[] = [
       {
         type: "ul",
         items: [
-          `Household services, MRCA (all new claims from 1 July 2026): ${rates.hhsWeekly} a week from ${rates.currentFrom}.`,
-          `Attendant care, MRCA: ${rates.attendantWeekly} a week from ${rates.currentFrom}. DVA’s own attendant care page still shows the 2025–26 limit; its MRCA rates page and its household services page show the 2026–27 figure.`,
+          `Household services, MRCA (all new claims from 1 July 2026): ${rates.hhsWeekly} a week (current ${rates.currentFrom} to ${rates.currentTo}).`,
+          `Attendant care, MRCA: ${rates.attendantWeekly} a week (current ${rates.currentFrom} to ${rates.currentTo}). DVA’s own attendant care page still shows the 2025–26 limit; its MRCA rates page and its household services page show the 2026–27 figure.`,
           "DVA’s household services page also gives the DRCA maximum and the standard maximum hourly rate that providers may charge for the calendar year.",
         ],
       },
@@ -1663,7 +1663,7 @@ export const guides: Guide[] = [
         items: [
           "DVA says services are reviewed regularly. The end date of an approval is on the determination letter.",
           "DVA says to tell it if the help you need changes, you plan to move, you close a rehabilitation plan, you are hospitalised, enter respite care or go on holidays, plan to move overseas, or are receiving or applying for NDIS or My Aged Care services.",
-          "The determination letter states your review rights and time limit. For most MRCA compensation decisions the first external review is the VRB: see [Appeals](/guides/appeals-vrb-art).",
+          "The determination letter states your review rights and time limit. DVA’s single review pathway page lists the VRB as the first external review for most decisions made from 21 April 2025, and for MRCA decisions from 1 July 2026: see [Appeals](/guides/appeals-vrb-art).",
         ],
       },
     ],
@@ -2374,7 +2374,7 @@ Answer in plain Australian English. Then list the official page to open, the dat
           "“This case settles it.” A tax case, or another veteran’s outcome, is not your letter.",
           "“I have calculated your payment.” The model does not have the file.",
           "A time limit stated as if every letter uses it. The letter is the clock.",
-          "“Skip the VRB and go to the Tribunal.” For most compensation decisions the Board comes first.",
+          "“Skip the VRB and go to the Tribunal.” DVA’s single review pathway page puts the Board first for most decisions made from 21 April 2025.",
         ],
       },
       {
@@ -2390,7 +2390,7 @@ Answer in plain Australian English. Then list the official page to open, the dat
         type: "ol",
         items: [
           "The rights paragraph on the decision is the clock. It is not the same for every letter.",
-          "Veterans’ Review Board (VRB). For most compensation decisions this is the first review outside DVA. The VRB describes its processes as informal and cost-free.",
+          "Veterans’ Review Board (VRB). DVA’s single review pathway page lists it as the first review outside DVA for most decisions made from 21 April 2025. The VRB describes its processes as informal and cost-free.",
           "Administrative Review Tribunal (ART). After a VRB decision. It replaced the AAT. DVA says 3 months of receiving the VRB decision. If the notice date and the day it was received differ, the Deadlines tool shows both expiry dates.",
           "Some matters are not on this path. CDDA and the Ombudsman are not VRB appeals. VEA pension rate and attendant allowance can be a shorter clock. Older DRCA letters can still say 30 days, then 60.",
         ],

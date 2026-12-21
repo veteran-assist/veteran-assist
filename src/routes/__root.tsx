@@ -1,9 +1,10 @@
+import { useEffect } from "react";
 import { createRootRoute, HeadContent, Outlet, Scripts, Link } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/app-shell";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 
-import { APP_NAME } from "@/lib/brand";
+import { APP_NAME, pageTitle } from "@/lib/brand";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -38,7 +39,14 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootDocument,
-  notFoundComponent: () => (
+  notFoundComponent: () => <NotFound />,
+});
+
+function NotFound() {
+  useEffect(() => {
+    document.title = pageTitle("Page not found");
+  }, []);
+  return (
     <main className="mx-auto max-w-xl px-4 py-16">
       <h1 className="font-display text-4xl font-semibold tracking-tight">Page not found</h1>
       <p className="mt-3 text-lg leading-7 text-ink-soft">That path is not in the field guide.</p>
@@ -46,8 +54,8 @@ export const Route = createRootRoute({
         Back to Veteran Assist
       </Link>
     </main>
-  ),
-});
+  );
+}
 
 function RootDocument() {
   return (

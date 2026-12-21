@@ -246,8 +246,8 @@ function HostingPage() {
         </p>
         {status.paypalMe ? (
           <p>
-            PayPal.me/{status.paypalMe} is published as a fallback. It is not the meter. Prefer
-            PayID when it is open.
+            PayPal.me/{status.paypalMe} is published as a fallback. It is not the meter. PayID
+            is shown when it is open.
           </p>
         ) : null}
       </section>
@@ -261,8 +261,8 @@ function HostingPage() {
             waive that.
           </li>
           <li className="border-l-4 border-ink pl-4">
-            Not deductible advice. Do not treat this as a tax deduction unless your own adviser
-            says so. We will not invent that.
+            Not tax advice. A hosting contribution is not a tax-deductible gift, and this site
+            gives no tax advice.
           </li>
           <li className="border-l-4 border-ink pl-4">
             Not DVA, not Defence, not Open Arms. Do not send official payments here.

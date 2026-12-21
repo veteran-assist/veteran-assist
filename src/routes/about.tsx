@@ -19,13 +19,13 @@ function AboutPage() {
     <main className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="font-display text-4xl font-semibold tracking-tight">About {APP_NAME}</h1>
       <p className="mt-3 text-lg leading-7 font-semibold text-ink">
-        Built by a veteran. For veterans. Australia. Not for DVA.
+        Independent. For veterans. Australia. Not DVA.
       </p>
-      <p className="mt-2 text-sm text-muted">Last updated 17 December 2026.</p>
+      <p className="mt-2 text-sm text-muted">Last updated 21 December 2026.</p>
       <section className="mt-8 space-y-4 type-body text-ink-soft">
         <h2 className="font-display text-2xl font-semibold text-ink">Who runs this site</h2>
         <p>
-          This site is run by one Australian veteran, unpaid, in their own time. There is no company,
+          This site is run by one person, unpaid, in their own time. There is no company,
           no partners, no advertisers, no sponsors, and no government or ex-service organisation
           funding.
         </p>
@@ -75,17 +75,22 @@ function AboutPage() {
       </div>
       <div className="mt-8 space-y-5 type-body text-ink-soft">
         <p>
-          This site exists because one Australian veteran has spent a long time fighting the
-          Department of Veterans’ Affairs — on delays, hardship and Acute Support Package,
-          household services and attendant care, medical evidence and impairment, incapacity
-          offsets, FOI, Ombudsman complaints, CDDA, and communication restrictions — and watched
-          too many others get lost in the same fog.
+          This site is an independent map of DVA’s published processes: delays, hardship and the
+          Acute Support Package, household services and attendant care, medical evidence and
+          impairment, incapacity offsets, FOI, Ombudsman complaints, CDDA, and communication
+          restrictions.
         </p>
         <p>
           {APP_NAME} is that map, written so you can find the next step in DVA’s own process
           without paying a consultant. It is independent of DVA and Defence. It is not Open Arms, not an ex-service organisation, and not a law
           firm. The person who writes this site is not named. They are not an Australian legal
           practitioner and this site is not an ATDP practice.
+        </p>
+        <p>
+          Each page is written from official sources: DVA’s own pages and policy manual, the
+          Federal Register of Legislation, and the review bodies’ sites. Each guide lists the
+          sources it relies on and the date they were last read. If this site and an official page
+          disagree, the official page wins.
         </p>
         <p>
           Each page that quotes a figure carries its own last-checked date. That date is for that

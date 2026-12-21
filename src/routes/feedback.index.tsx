@@ -15,8 +15,7 @@ function FeedbackPage() {
       <h1 className="font-display text-4xl font-semibold tracking-tight">Feedback</h1>
       <p className="mt-3 text-lg leading-7 text-ink-soft">
         This field guide is only useful if it is right. If a page is out of date, missing a path,
-        or actually helped you get something done, say so. Built by a veteran — corrected by
-        veterans.
+        or actually helped you get something done, say so.
       </p>
       <div className="mt-8">
         <FeedbackPanel />
